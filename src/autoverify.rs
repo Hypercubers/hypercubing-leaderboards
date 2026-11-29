@@ -4,7 +4,7 @@ use std::{
 };
 
 use chrono::TimeDelta;
-use hyperspeedcube_cli_types::verification::{Durations, SolveVerification};
+use hsc_cli_types::verification::{Durations, SolveVerification};
 use itertools::Itertools;
 use tokio::{sync::Mutex, time::timeout};
 use tokio_condvar::Condvar;

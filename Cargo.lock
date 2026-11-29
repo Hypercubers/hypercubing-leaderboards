@@ -646,6 +646,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "chumsky"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6313a87def838ae23848f344d38799e6370342efd0ec0229b15469d3b6459923"
+dependencies = [
+ "hashbrown 0.16.1",
+ "regex-automata",
+ "serde",
+ "stacker",
+ "unicode-ident",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1750,6 +1764,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "hsc_cli_types"
+version = "0.1.0"
+source = "git+https://github.com/HactarCE/Hyperspeedcube.git?rev=f1cf9bdeda34379e85b0f53025c8a03189079507#f1cf9bdeda34379e85b0f53025c8a03189079507"
+dependencies = [
+ "chrono",
+ "chumsky",
+ "numeric-sort",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "http"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1901,7 +1927,7 @@ dependencies = [
  "eyre",
  "futures",
  "handlebars",
- "hyperspeedcube_cli_types",
+ "hsc_cli_types",
  "itertools",
  "lazy_static",
  "mail-send",
@@ -1927,15 +1953,6 @@ dependencies = [
  "tracing-subscriber",
  "url",
  "vergen-git2",
-]
-
-[[package]]
-name = "hyperspeedcube_cli_types"
-version = "0.1.0"
-source = "git+https://github.com/HactarCE/Hyperspeedcube.git?tag=v2.0.0-zeta.10#a75606939053ddd96a8fc88fa722a598dc2e1656"
-dependencies = [
- "chrono",
- "serde",
 ]
 
 [[package]]
@@ -2580,6 +2597,12 @@ checksum = "cabcc654086861f9e1bc5115258de62ef92c79b20f4615a1b0cc57c4e82027d4"
 dependencies = [
  "libc",
 ]
+
+[[package]]
+name = "numeric-sort"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2dcb6053ab98da45585315f79932c5c9821fab8efa4301c0d7b637c91630eb7"
 
 [[package]]
 name = "objc2-core-foundation"
@@ -4630,6 +4653,12 @@ name = "unicode-properties"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833"
+
+[[package]]
+name = "unicode-segmentation"
+version = "1.13.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
 
 [[package]]
 name = "untrusted"

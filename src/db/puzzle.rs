@@ -1,4 +1,4 @@
-use hyperspeedcube_cli_types::puzzle_info::TagValue;
+use hsc_cli_types::puzzle_info::TagValue;
 use sqlx::{query, query_as};
 
 use crate::db::{AuditLogEvent, User};
@@ -220,15 +220,18 @@ impl AppState {
         transaction: &mut sqlx::PgTransaction<'_>,
     ) -> AppResult<Result<PuzzleId, PuzzleData>> {
         // Get puzzle metadata
-        let puzzle_metadatas: Vec<hyperspeedcube_cli_types::puzzle_info::PuzzleListMetadata> =
-            serde_json::from_slice(
-                &async_process::Command::new(&*crate::env::HSC2_PATH)
-                    .arg("puzzle")
-                    .arg(hsc_puzzle_id)
-                    .output()
-                    .await?
-                    .stdout,
-            )?;
+        let puzzle_metadata_stdout = async_process::Command::new(&*crate::env::HSC2_PATH)
+            .arg("puzzle")
+            .arg(hsc_puzzle_id)
+            .output()
+            .await?
+            .stdout;
+        tracing::trace!(
+            "puzzle metadata stdout:\n{}",
+            String::from_utf8_lossy(&puzzle_metadata_stdout),
+        );
+        let puzzle_metadatas: Vec<hsc_cli_types::puzzle_info::PuzzleListEntry> =
+            serde_json::from_slice(&puzzle_metadata_stdout)?;
 
         let puzzle_metadata = puzzle_metadatas.first().ok_or_else(|| {
             AppError::Other("empty puzzle metadata response from `hyperspeedcube`".to_string())
@@ -239,7 +242,7 @@ impl AppState {
             if let Some(TagValue::Str(canonical_id)) = puzzle_metadata.tags.get("canonical_id") {
                 canonical_id.clone()
             } else {
-                puzzle_metadata.id.clone()
+                puzzle_metadata.id.to_string()
             };
 
         if let Some(row) = query!("SELECT id FROM Puzzle WHERE hsc_id = $1", hsc_puzzle_id)
@@ -250,7 +253,7 @@ impl AppState {
             return Ok(Ok(PuzzleId(row.id)));
         }
 
-        if puzzle_metadata.tags.get("external/leaderboard") != Some(&TagValue::Bool(true)) {
+        if puzzle_metadata.tags.get("leaderboard") != Some(&TagValue::Bool(true)) {
             return Err(AppError::PuzzleIsNotLeaderboardEligible(hsc_puzzle_id));
         }
 

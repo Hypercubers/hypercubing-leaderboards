@@ -66,8 +66,8 @@ chrono = "0.4.45"
 clap = { version = "4.6.10", features = ["derive"] }
 derive_more = { version = "2.1.1", features = ["from", "into"] }
 dotenvy = "0.15.7"
-hyperspeedcube_cli_types = { git = "https://github.com/HactarCE/Hyperspeedcube.git", tag = "v2.0.0-zeta.10" }
 futures = "0.3.34"
+hsc_cli_types = { git = "https://github.com/HactarCE/Hyperspeedcube.git", rev = "f1cf9bdeda34379e85b0f53025c8a03189079507" }
 itertools = "0.15.0"
 lazy_static = "1.5.1"
 rand = { version = "0.10.4", features = ["std_rng"] }

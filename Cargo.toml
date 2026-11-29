@@ -6,7 +6,7 @@ authors = ["Milo Jacquet", "Andrew Farkas"]
 edition = "2024"
 homepage = "https://lb.hypercubing.xyz/"
 repository = "https://github.com/Hypercubers/hypercubing-leaderboards"
-rust-version = "1.94.0"
+rust-version = "1.96.0"
 keywords = ["cubing", "hypercubing", "rubik", "game", "4d"]
 categories = ["games", "mathematics", "simulation"]
 license = "GPL-3.0-or-later"
@@ -15,31 +15,31 @@ build = "build.rs"
 [dependencies]
 
 # HTML
-handlebars = { version = "6.4.0", features = ["dir_source", "rust-embed"] }
+handlebars = { version = "6.4.4", features = ["dir_source", "rust-embed"] }
 markdown = "1.0.0"
-rust-embed = "8.11.0"
+rust-embed = "8.14.0"
 
 # Web server
 axum = { version = "0.8.9", features = ["multipart", "macros"] }
-axum_typed_multipart = "=0.16.3"
-axum_typed_multipart_macros = "=0.16.3"                                    # derive macro breaks on 0.16.4
+axum_typed_multipart = "=0.17.0"
+axum_typed_multipart_macros = "=0.17.0"
 axum-embeddy = "0.1.0"
 axum-extra = { version = "0.12.6", features = ["typed-header", "cookie"] }
-axum-helmet = "1.0.0"
-rustls = { version = "0.23.40", features = ["ring"] }
-tokio = { version = "1.52.1", features = ["full"] }
+axum-helmet = "1.0.2"
+rustls = { version = "0.23.46", features = ["ring"] }
+tokio = { version = "1.54.1", features = ["full"] }
 tokio-condvar = "0.3.0"
 tower_governor = "0.8.0"
-tower-http = { version = "0.7.0", features = ["cors"] }
-url = "2.5.8"
+tower-http = { version = "0.7.1", features = ["cors"] }
+url = "2.5.9"
 
 # Serialization
-base64 = "0.22.1"
+base64 = "0.23.1"
 serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0.149"
+serde_json = "1.0.154"
 
 # Database
-sqlx = { version = "0.8.6", features = [
+sqlx = { version = "0.9.1", features = [
     "runtime-tokio",
     "tls-rustls",
     "any",
@@ -49,7 +49,7 @@ sqlx = { version = "0.8.6", features = [
 ] }
 
 # Discord
-poise = "0.6.2"
+poise = "0.7.1"
 serenity = "0.12.5"
 
 # Email
@@ -62,24 +62,24 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 
 # Other
 async-process = "2.5.0"
-chrono = "0.4.44"
-clap = { version = "4.6.1", features = ["derive"] }
+chrono = "0.4.45"
+clap = { version = "4.6.10", features = ["derive"] }
 derive_more = { version = "2.1.1", features = ["from", "into"] }
 dotenvy = "0.15.7"
-futures = "0.3.32"
 hyperspeedcube_cli_types = { git = "https://github.com/HactarCE/Hyperspeedcube.git", tag = "v2.0.0-zeta.10" }
-itertools = "0.14.0"
-lazy_static = "1.5.0"
-rand = { version = "0.10.1", features = ["std_rng"] }
-reqwest = "0.13.3"
-eyre = "0.6.12"
-mail-send = "0.6.0"
-sha2 = "0.11.0"
+futures = "0.3.34"
+itertools = "0.15.0"
+lazy_static = "1.5.1"
+rand = { version = "0.10.4", features = ["std_rng"] }
+reqwest = "0.13.5"
+eyre = "0.6.14"
+mail-send = "0.7.0"
+sha2 = "0.11.2"
 tempfile = "3.27.0"
-time = "0.3.47"                                                                                               # must match axum_extra
+time = "0.3.55"                                                                                                              # must match axum_extra
 
 [build-dependencies]
-vergen-git2 = { version = "9.1.0", features = ["build"] }
+vergen-git2 = { version = "10.1.0", features = ["build"] }
 
 [lints]
 # missing_docs = "warn"

@@ -3,7 +3,6 @@ use axum::extract::Multipart;
 use axum::response::IntoResponse;
 use axum_typed_multipart::{FieldData, TryFromMultipart, TypedMultipartError};
 use chrono::{NaiveDate, NaiveTime, TimeDelta, Utc};
-use futures::FutureExt;
 use serde::Serialize;
 use sha2::Digest;
 

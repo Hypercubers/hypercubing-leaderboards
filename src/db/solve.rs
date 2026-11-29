@@ -621,11 +621,11 @@ impl AppState {
         self.get_opt_solve(id).await?.ok_or(AppError::InvalidSolve)
     }
 
-    fn sql_from_verified_solves_in_category<'q>(
+    fn sql_from_verified_solves_in_category(
         &self,
-        q: &mut QueryBuilder<'q, Postgres>,
+        q: &mut QueryBuilder<Postgres>,
         puzzle: Option<PuzzleId>,
-        category: &'q CategoryQuery,
+        category: &CategoryQuery,
         require_verified: bool,
     ) {
         match category {
@@ -695,11 +695,11 @@ impl AppState {
     }
 
     #[allow(clippy::useless_format)]
-    fn sql_select_ranked_leaderboards_from_category<'q>(
+    fn sql_select_ranked_leaderboards_from_category(
         &self,
-        q: &mut QueryBuilder<'q, Postgres>,
+        q: &mut QueryBuilder<Postgres>,
         puzzle: Option<PuzzleId>,
-        category: &'q CategoryQuery,
+        category: &CategoryQuery,
     ) {
         let score = category.sql_order_fields();
         let partitioning = FullSolve::CATEGORY_PARTITIONING;

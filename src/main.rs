@@ -53,7 +53,7 @@ pub struct RecentlySubmittedSolve {
 }
 
 #[derive(Clone)]
-struct AppState {
+pub struct AppState {
     /// Database connection pool.
     pool: PgPool,
     /// Ephemeral database of OTPs, indexed by device code.
@@ -147,7 +147,7 @@ impl AppState {
 }
 
 #[derive(Clone)]
-struct DiscordAppState {
+pub struct DiscordAppState {
     http: Arc<sy::Http>,
     cache: Arc<sy::Cache>,
     shard: sy::ShardMessenger,
@@ -285,7 +285,7 @@ async fn main() {
                     // Block/unblock commands
                     discord::panic::panic(),
                 ],
-                event_handler: |_sy_ctx, ev, _ctx, _| {
+                event_handler: |_framework_ctx, ev| {
                     Box::pin(async move {
                         match ev {
                             sy::FullEvent::Ready { .. } => tracing::info!("Discord bot is ready"),

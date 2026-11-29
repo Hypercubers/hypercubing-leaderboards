@@ -6,32 +6,63 @@
       {
         "ordinal": 0,
         "name": "variant_id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "variant_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_name"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "variant_abbr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_abbr"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "variant_material_by_default",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_material_by_default"
+          }
+        }
       },
       {
         "ordinal": 4,
         "name": "program_material",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "program_material"
+          }
+        }
       },
       {
         "ordinal": 5,
         "name": "xor_result",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": "Expression"
       }
     ],
     "parameters": {

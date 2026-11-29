@@ -6,42 +6,90 @@
       {
         "ordinal": 0,
         "name": "id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "name"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "prefix",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "prefix"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "suffix",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "suffix"
+          }
+        }
       },
       {
         "ordinal": 4,
         "name": "abbr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "abbr"
+          }
+        }
       },
       {
         "ordinal": 5,
         "name": "material_by_default",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "material_by_default"
+          }
+        }
       },
       {
         "ordinal": 6,
         "name": "primary_filters",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "primary_filters"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "primary_macros",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "primary_macros"
+          }
+        }
       }
     ],
     "parameters": {

@@ -6,12 +6,24 @@
       {
         "ordinal": 0,
         "name": "abbr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "abbr"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "variant",
+            "name": "id"
+          }
+        }
       }
     ],
     "parameters": {

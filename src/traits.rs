@@ -2,7 +2,7 @@ use axum::extract::{Json, Query, State};
 use axum::http::Uri;
 use axum::response::{IntoResponse, Redirect};
 use axum_extra::extract::CookieJar;
-use axum_typed_multipart::{TryFromMultipart, TypedMultipart};
+use axum_typed_multipart::{TryFromMultipartWithState, TypedMultipart};
 
 use crate::db::User;
 use crate::{AppError, AppResult, AppState};
@@ -25,7 +25,7 @@ pub trait Linkable {
         let f = if bold { "**" } else { "" };
         format!(
             "[{f}{}{f}](<{}>)",
-            &self.md_text().replace(['[', ']'], ""), // discord just doesn't let us do proper escaping
+            self.md_text().replace(['[', ']'], ""), // discord just doesn't let us do proper escaping
             self.absolute_url(),
         )
     }
@@ -139,7 +139,7 @@ pub trait RequestBody {
         TypedMultipart(item): TypedMultipart<Self>,
     ) -> Result<impl IntoResponse, AppError>
     where
-        Self: TryFromMultipart,
+        Self: TryFromMultipartWithState<AppState>,
         Self::Response: IntoResponse,
     {
         let (user, headers) = crate::cookies::process_cookies(&state, &jar).await?;

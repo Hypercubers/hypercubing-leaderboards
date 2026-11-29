@@ -8,12 +8,20 @@ pub async fn accept(_ctx: PoiseCtx<'_>) -> AppResult {
 }
 /// Accept a speed submission
 #[poise::command(slash_command, rename = "speed")]
-async fn accept_speed(ctx: PoiseCtx<'_>, solve_id: SolveId, comment: Option<String>) -> AppResult {
+async fn accept_speed(
+    ctx: PoiseCtx<'_>,
+    #[string] solve_id: SolveId,
+    comment: Option<String>,
+) -> AppResult {
     speed_verify(ctx, solve_id, Some(true), "Accepted", comment).await
 }
 /// Accept an FMC submission
 #[poise::command(slash_command, rename = "fmc")]
-async fn accept_fmc(ctx: PoiseCtx<'_>, solve_id: SolveId, comment: Option<String>) -> AppResult {
+async fn accept_fmc(
+    ctx: PoiseCtx<'_>,
+    #[string] solve_id: SolveId,
+    comment: Option<String>,
+) -> AppResult {
     fmc_verify(ctx, solve_id, Some(true), "Accepted", comment).await
 }
 
@@ -23,12 +31,20 @@ pub async fn reject(_ctx: PoiseCtx<'_>) -> AppResult {
 }
 /// Reject a speed submission
 #[poise::command(slash_command, rename = "speed")]
-async fn reject_speed(ctx: PoiseCtx<'_>, solve_id: SolveId, comment: Option<String>) -> AppResult {
+async fn reject_speed(
+    ctx: PoiseCtx<'_>,
+    #[string] solve_id: SolveId,
+    comment: Option<String>,
+) -> AppResult {
     speed_verify(ctx, solve_id, Some(false), "Rejected", comment).await
 }
 /// Reject an FMC submission
 #[poise::command(slash_command, rename = "fmc")]
-async fn reject_fmc(ctx: PoiseCtx<'_>, solve_id: SolveId, comment: Option<String>) -> AppResult {
+async fn reject_fmc(
+    ctx: PoiseCtx<'_>,
+    #[string] solve_id: SolveId,
+    comment: Option<String>,
+) -> AppResult {
     fmc_verify(ctx, solve_id, Some(false), "Rejected", comment).await
 }
 
@@ -40,14 +56,18 @@ pub async fn unverify(_ctx: PoiseCtx<'_>) -> AppResult {
 #[poise::command(slash_command, rename = "speed")]
 async fn unverify_speed(
     ctx: PoiseCtx<'_>,
-    solve_id: SolveId,
+    #[string] solve_id: SolveId,
     comment: Option<String>,
 ) -> AppResult {
     speed_verify(ctx, solve_id, None, "Unverified", comment).await
 }
 /// Unverify an FMC submission
 #[poise::command(slash_command, rename = "fmc")]
-async fn unverify_fmc(ctx: PoiseCtx<'_>, solve_id: SolveId, comment: Option<String>) -> AppResult {
+async fn unverify_fmc(
+    ctx: PoiseCtx<'_>,
+    #[string] solve_id: SolveId,
+    comment: Option<String>,
+) -> AppResult {
     fmc_verify(ctx, solve_id, None, "Unverified", comment).await
 }
 

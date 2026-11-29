@@ -6,222 +6,486 @@
       {
         "ordinal": 0,
         "name": "id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "solve_date",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "solve_date"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "upload_date",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "upload_date"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "solver_notes",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "solver_notes"
+          }
+        }
       },
       {
         "ordinal": 4,
         "name": "moderator_notes",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "moderator_notes"
+          }
+        }
       },
       {
         "ordinal": 5,
         "name": "auto_verify_output",
-        "type_info": "Jsonb"
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "auto_verify_output"
+          }
+        }
       },
       {
         "ordinal": 6,
         "name": "average",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "average"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "blind",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "blind"
+          }
+        }
       },
       {
         "ordinal": 8,
         "name": "filters",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "filters"
+          }
+        }
       },
       {
         "ordinal": 9,
         "name": "macros",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "macros"
+          }
+        }
       },
       {
         "ordinal": 10,
         "name": "one_handed",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "one_handed"
+          }
+        }
       },
       {
         "ordinal": 11,
         "name": "computer_assisted",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "computer_assisted"
+          }
+        }
       },
       {
         "ordinal": 12,
         "name": "move_count",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "move_count"
+          }
+        }
       },
       {
         "ordinal": 13,
         "name": "speed_cs",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "speed_cs"
+          }
+        }
       },
       {
         "ordinal": 14,
         "name": "memo_cs",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "memo_cs"
+          }
+        }
       },
       {
         "ordinal": 15,
         "name": "fmc_verified",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "fmc_verified"
+          }
+        }
       },
       {
         "ordinal": 16,
         "name": "fmc_verified_by",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "fmc_verified_by"
+          }
+        }
       },
       {
         "ordinal": 17,
         "name": "speed_verified",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "speed_verified"
+          }
+        }
       },
       {
         "ordinal": 18,
         "name": "speed_verified_by",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "speed_verified_by"
+          }
+        }
       },
       {
         "ordinal": 19,
         "name": "log_file_name",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "log_file_name"
+          }
+        }
       },
       {
         "ordinal": 20,
         "name": "scramble_seed",
-        "type_info": "Bpchar"
+        "type_info": "Bpchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "scramble_seed"
+          }
+        }
       },
       {
         "ordinal": 21,
         "name": "video_url",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "video_url"
+          }
+        }
       },
       {
         "ordinal": 22,
         "name": "puzzle_id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "puzzle_id"
+          }
+        }
       },
       {
         "ordinal": 23,
         "name": "puzzle_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "puzzle_name"
+          }
+        }
       },
       {
         "ordinal": 24,
         "name": "puzzle_primary_filters",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "puzzle_primary_filters"
+          }
+        }
       },
       {
         "ordinal": 25,
         "name": "puzzle_primary_macros",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "puzzle_primary_macros"
+          }
+        }
       },
       {
         "ordinal": 26,
         "name": "puzzle_hsc_id",
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "puzzle_hsc_id"
+          }
+        }
       },
       {
         "ordinal": 27,
         "name": "puzzle_autoverifiable",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "puzzle_autoverifiable"
+          }
+        }
       },
       {
         "ordinal": 28,
         "name": "variant_id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_id"
+          }
+        }
       },
       {
         "ordinal": 29,
         "name": "variant_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_name"
+          }
+        }
       },
       {
         "ordinal": 30,
         "name": "variant_prefix",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_prefix"
+          }
+        }
       },
       {
         "ordinal": 31,
         "name": "variant_suffix",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_suffix"
+          }
+        }
       },
       {
         "ordinal": 32,
         "name": "variant_abbr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_abbr"
+          }
+        }
       },
       {
         "ordinal": 33,
         "name": "variant_material_by_default",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_material_by_default"
+          }
+        }
       },
       {
         "ordinal": 34,
         "name": "variant_primary_filters",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_primary_filters"
+          }
+        }
       },
       {
         "ordinal": 35,
         "name": "variant_primary_macros",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "variant_primary_macros"
+          }
+        }
       },
       {
         "ordinal": 36,
         "name": "primary_filters",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "primary_filters"
+          }
+        }
       },
       {
         "ordinal": 37,
         "name": "primary_macros",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "primary_macros"
+          }
+        }
       },
       {
         "ordinal": 38,
         "name": "program_id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "program_id"
+          }
+        }
       },
       {
         "ordinal": 39,
         "name": "program_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "program_name"
+          }
+        }
       },
       {
         "ordinal": 40,
         "name": "program_abbr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "program_abbr"
+          }
+        }
       },
       {
         "ordinal": 41,
         "name": "program_material",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "program_material"
+          }
+        }
       },
       {
         "ordinal": 42,
         "name": "solver_id",
-        "type_info": "Int4"
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "solver_id"
+          }
+        }
       },
       {
         "ordinal": 43,
         "name": "solver_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "verifiedspeedsolve",
+            "name": "solver_name"
+          }
+        }
       }
     ],
     "parameters": {

@@ -36,7 +36,10 @@ os.makedirs(BACKUP_DIR, exist_ok=True)
 now = datetime.now()
 output_file = os.path.join(BACKUP_DIR, now.strftime(FILENAME_FORMAT))
 print(f"Backing up database to {output_file} ...")
-compressed_bytes = subprocess.run(DUMP_COMMAND, shell=True, capture_output=True).stdout
+completed_process = subprocess.run(DUMP_COMMAND, shell=True, capture_output=True)
+if completed_process.returncode != 0:
+    raise RuntimeError("dumping database failed (maybe no internet connection)")
+compressed_bytes = completed_process.stdout
 if not DRY_RUN:
     with open(output_file, 'wb') as f:
         f.write(compressed_bytes)

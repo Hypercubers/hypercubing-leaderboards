@@ -147,11 +147,15 @@ pub async fn get_puzzle_variants(State(state): State<AppState>, Query(params): Q
 }
 
 // returns an array of [Event, FullSolve]
-pub async fn get_json_all_puzzles_leaderboard(State(state): State<AppState>, Query(params): Query<CategoryQueryParams>) -> Json<Vec<(Event, FullSolve)>> {
+pub async fn get_json_all_puzzles_leaderboard(State(state): State<AppState>, Query(params): Query<CategoryQueryParams>, jar: CookieJar) -> Json<Vec<(Event, FullSolve)>> {
+    let Ok((user, _)) = crate::cookies::process_cookies(&state, &jar).await else {
+        return Json(vec![]);
+    };
+
     let query = category_query_from_params(params);
     let records = state.get_all_puzzles_leaderboard(&query).await;
     match records {
-        Ok(rec) => Json(rec),
+        Ok(rec) => Json(rec.into_iter().filter_map(|(ev, solve)| Some((ev, solve.as_viewed_by(user.as_ref()).ok()?))).collect()),
         Err(_) => Json(vec![])
     }
 }
@@ -165,18 +169,26 @@ pub async fn get_json_distinct_puzzles_leaderboards(State(state): State<AppState
 }
 
 // returns a FullSolve given an ID
-pub async fn get_json_solve(State(state): State<AppState>, Query(params): Query<SolveQuery>) -> Result<Json<FullSolve>, StatusCode> {
+pub async fn get_json_solve(State(state): State<AppState>, Query(params): Query<SolveQuery>, jar: CookieJar) -> Result<Json<FullSolve>, StatusCode> {
+    let (user, _) = crate::cookies::process_cookies(&state, &jar)
+        .await
+        .map_err(|_| StatusCode::UNAUTHORIZED)?;
+
     let id = params.id;
     let solve = state.get_solve(id).await;
     match solve {
-        Ok(s) => Ok(Json(s)),
+        Ok(s) => Ok(Json(s.as_viewed_by(user.as_ref()).map_err(|_| StatusCode::UNAUTHORIZED)?)),
         Err(_) => Err(StatusCode::NOT_FOUND)
     }
 }
 
 #[axum::debug_handler]
 // returns a list of RankedFullSolve given a puzzle and category in a PuzzleQuery
-pub async fn get_json_puzzle(State(state): State<AppState>, Query(params): Query<PuzzleQuery>) -> Result<Json<Vec<RankedFullSolve>>, StatusCode> {
+pub async fn get_json_puzzle(State(state): State<AppState>, Query(params): Query<PuzzleQuery>, jar: CookieJar) -> Result<Json<Vec<RankedFullSolve>>, StatusCode> {
+    let Ok((user, _)) = crate::cookies::process_cookies(&state, &jar).await else {
+        return Err(StatusCode::UNAUTHORIZED);
+    };
+
     let id = state.get_puzzle(params.id).await;
 
     match id {
@@ -191,7 +203,7 @@ pub async fn get_json_puzzle(State(state): State<AppState>, Query(params): Query
             let query = category_query_from_params(category_params);
             let rankings = state.get_event_leaderboard(&puzzle, &query).await;
             match rankings {
-                Ok(r) => Ok(Json(r)),
+                Ok(r) => Ok(Json(r.into_iter().filter_map(|solve| solve.as_viewed_by(user.as_ref()).ok()).collect())),
                 Err(_) => Err(StatusCode::NOT_FOUND)
             }
         },
@@ -200,7 +212,11 @@ pub async fn get_json_puzzle(State(state): State<AppState>, Query(params): Query
     }
 }
 
-pub async fn get_json_user_pbs(State(state): State<AppState>, Query(params): Query<UserPBQuery>) -> Result<Json<Vec<(MainPageCategory, RankedFullSolve)>>, StatusCode> {
+pub async fn get_json_user_pbs(State(state): State<AppState>, Query(params): Query<UserPBQuery>, jar: CookieJar) -> Result<Json<Vec<(MainPageCategory, RankedFullSolve)>>, StatusCode> {
+    let Ok((user, _)) = crate::cookies::process_cookies(&state, &jar).await else {
+        return Err(StatusCode::UNAUTHORIZED);
+    };
+
     let category_params = CategoryQueryParams {
         event: params.event,
         filters: params.filters,
@@ -211,22 +227,36 @@ pub async fn get_json_user_pbs(State(state): State<AppState>, Query(params): Que
     let query = category_query_from_params(category_params);
     let pbs = state.get_solver_pbs(params.id, &query).await;
     match pbs {
-        Ok(p) => Ok(Json(p)),
+        Ok(p) => Ok(Json(p.into_iter().filter_map(|(cat, solve)| Some((cat, solve.as_viewed_by(user.as_ref()).ok()?))).collect())),
         Err(_) => Err(StatusCode::NOT_FOUND)
     }
 }
 
-pub async fn get_json_user_submissions(State(state): State<AppState>, Query(params): Query<UserIDQuery>) -> Result<Json<Vec<FullSolve>>, StatusCode> {
-    let id = params.id;
-    let submissions = state.get_solver_submissions(id).await;
-    match submissions {
-        Ok(s) => Ok(Json(s)),
-        Err(_) => Err(StatusCode::NOT_FOUND)
+pub async fn get_json_user_submissions(State(state): State<AppState>, Query(params): Query<UserIDQuery>, jar: CookieJar) -> Result<Json<Vec<FullSolve>>, StatusCode> {
+    let (user, _) = crate::cookies::process_cookies(&state, &jar)
+        .await
+        .map_err(|_| StatusCode::UNAUTHORIZED)?;
+
+    if let Some(user) = user
+        && (user.moderator || user.id == params.id)
+    {
+        let id = params.id;
+        let submissions = state.get_solver_submissions(id).await;
+        match submissions {
+            Ok(s) => Ok(Json(s.into_iter().filter_map(|solve| solve.as_viewed_by(Some(&user)).ok()).collect())),
+            Err(_) => Err(StatusCode::NOT_FOUND)
+        }
+    } else {
+        Err(StatusCode::FORBIDDEN)
     }
 }
 
 
-pub async fn get_json_record_history(State(state): State<AppState>, Query(params): Query<PuzzleQuery>) -> Result<Json<Vec<FullSolve>>, StatusCode> {
+pub async fn get_json_record_history(State(state): State<AppState>, Query(params): Query<PuzzleQuery>, jar: CookieJar) -> Result<Json<Vec<FullSolve>>, StatusCode> {
+    let (user, _) = crate::cookies::process_cookies(&state, &jar)
+        .await
+        .map_err(|_| StatusCode::UNAUTHORIZED)?;
+
     let id = state.get_puzzle(params.id).await;
     match id {
         Ok(Some(puzzle)) => {
@@ -240,7 +270,7 @@ pub async fn get_json_record_history(State(state): State<AppState>, Query(params
             let query = category_query_from_params(category_params);
             let history = state.get_record_history(&puzzle, &query).await;
             match history {
-                Ok(h) => Ok(Json(h)),
+                Ok(h) => Ok(Json(h.into_iter().filter_map(|solve| solve.as_viewed_by(user.as_ref()).ok()).collect())),
                 Err(_) => Err(StatusCode::NOT_FOUND)
             }
         },

@@ -277,6 +277,66 @@ impl FullSolve {
             || self.move_count.is_some() && self.fmc_verified.is_none()
             || self.speed_verified.is_none() && self.fmc_verified.is_none()
     }
+
+    /// Returns only the fields of the solve that should be visible to the given
+    /// user, or an error if the solve should not be visible at all.
+    pub fn as_viewed_by(self, viewer: Option<&User>) -> Result<Self, AppError> {
+        let can_view_speed = self.can_view_speed(viewer);
+        let can_view_fmc = self.can_view_fmc(viewer);
+
+        let Self {
+            id,
+            solve_date,
+            upload_date,
+            solver_notes,
+            moderator_notes,
+            auto_verify_output,
+            puzzle,
+            variant,
+            flags,
+            program,
+            move_count,
+            speed_cs,
+            memo_cs,
+            fmc_verified,
+            fmc_verified_by,
+            speed_verified,
+            speed_verified_by,
+            log_file_name,
+            scramble_seed,
+            video_url,
+            solver,
+        } = self;
+
+        if can_view_speed || can_view_fmc {
+            let is_moderator = viewer.is_some_and(|user| user.moderator);
+            Ok(Self {
+                id,
+                solve_date,
+                upload_date,
+                solver_notes,
+                moderator_notes: moderator_notes.filter(|_| is_moderator),
+                auto_verify_output: auto_verify_output.filter(|_| is_moderator),
+                puzzle,
+                variant,
+                flags,
+                program,
+                move_count: move_count.filter(|_| can_view_fmc),
+                speed_cs: speed_cs.filter(|_| can_view_speed),
+                memo_cs: memo_cs.filter(|_| can_view_speed),
+                fmc_verified,
+                fmc_verified_by,
+                speed_verified,
+                speed_verified_by,
+                log_file_name,
+                scramble_seed,
+                video_url: video_url.filter(|_| can_view_speed),
+                solver,
+            })
+        } else {
+            Err(AppError::NotAuthorized)
+        }
+    }
 }
 
 /// View of a solve with all relevant supplementary data, plus its rank.
@@ -290,6 +350,16 @@ impl<'r> FromRow<'r, PgRow> for RankedFullSolve {
         Ok(Self {
             rank: row.try_get("rank")?,
             solve: FullSolve::from_row(row)?,
+        })
+    }
+}
+impl RankedFullSolve {
+    /// Returns only the fields of the solve that should be visible to the given
+    /// user, or an error if the solve should not be visible at all.
+    pub fn as_viewed_by(self, viewer: Option<&User>) -> Result<Self, AppError> {
+        Ok(Self {
+            rank: self.rank,
+            solve: self.solve.as_viewed_by(viewer)?,
         })
     }
 }

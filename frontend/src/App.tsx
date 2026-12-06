@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import WorldRecords from './pages/WorldRecords'
+import PrivacyPolicy from './pages/PrivacyPolicy'
 import Solve from './pages/Solve'
 import Puzzle from './pages/Puzzle'
 import Solver from './pages/Solver'
@@ -27,6 +28,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<WorldRecords/>} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy/>} />
       <Route path="/solve" element={<Solve/>} />
       <Route path="/puzzle" element={<Puzzle/>} />
       <Route path="/solver" element={<Solver/>} />
@@ -44,7 +46,7 @@ function App() {
         <Route path="/audit-log/solve" element={<SolveAuditLog/>} />
         <Route path="/users" element={<Users/>} />
         <Route path="/categories" element={<Categories/>} />
-        <Route path ="/pending-submissions" element={<PendingSubmissions/>} />
+        <Route path="/pending-submissions" element={<PendingSubmissions/>} />
         <Route path="/solver-submissions" element={<SolverSubmissions/>} />
       </Route>
       {/* Wildcard that redirects unknown URLS to 404 page */}

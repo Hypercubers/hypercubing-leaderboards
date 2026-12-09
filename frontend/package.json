@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "check-env": "node -e \"if (!require('fs').existsSync('.env.local')) { console.error('\\x1b[31mError: .env.local file is missing in frontend!\\x1b[0m'); process.exit(1); }\"",
+    "dev": "npm run check-env && vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

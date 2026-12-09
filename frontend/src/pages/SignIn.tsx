@@ -57,7 +57,7 @@ function SignIn() {
 
     return (
         <>
-            <Header PageTitle="Sign In"/>
+            <Header PageTitle="Sign In" hideSubmit/>
             <title>{`Sign In - Hypercubing Leaderboards`}</title>
 
             <div className="flex justify-center align-center *:p-4">
@@ -103,7 +103,6 @@ function SignIn() {
                                 </CardContent>
                                 <CardFooter className="flex flex-col border-t *:pt-2 *:text-muted-foreground">
                                     <p>This will send an email to your address with a one-time passcode that you can use to log in.</p>
-                                    <p>Your email address will not be visible on the leaderboards, but may be used by leaderboard staff to contact you about your submissions.</p>
                                     <p>Signing in will create an account if there isn't already one for your email address.</p>
                                 </CardFooter>
                             </Card>
@@ -140,13 +139,13 @@ function SignIn() {
                                 </CardContent>
                                 <CardFooter className="flex flex-col border-t *:pt-2 *:text-muted-foreground">
                                     <p>This requires you to join the Hypercubers Discord server in order to receive a direct message from the Hypercubers bot. The bot will send you a one-time passcode that you can use to log in.</p>
-                                    <p>Your Discord account will not be visible on the leaderboards, but it will be visible to anyone else on the Hypercubers Discord server and may be used by leaderboard staff to contact you about your submissions.</p>
                                     <p>Signing in will create an account if there isn't already one for your Discord account.</p>
                                 </CardFooter>
                             </Card>
                         </TabsContent>
-                        <FieldDescription>
-                            <p>Trouble signing in? Ask on the <a className="text-sidebar-primary hover:underline" href="https://hypercubing.xyz/discord/">Hypercubers Discord server</a> or email <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a>.</p>
+                        <FieldDescription className="w-full max-w-md text-center">
+                            <p>Trouble signing in? Email <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a>.</p>
+                            <p>By signing in, you agree to our <a className="text-sidebar-primary hover:underline" href="/privacy-policy">Privacy Policy</a>.</p>
                         </FieldDescription>
 
                         <Turnstile

@@ -4,15 +4,13 @@ import Header from "@/components/header"
 import Loading from "@/components/loading"
 import DistinctTable from "@/components/table/distinct-table"
 import RecordTable from "@/components/table/record-table"
-import { Button } from "@/components/ui/button"
-import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu"
 import { useAuth } from "@/lib/auth-context"
 import { getDistinctRecords, getWorldRecords } from "@/lib/api/solves"
 import { url_params_to_category_query } from "@/lib/utils"
 import { useQuery } from "@tanstack/react-query"
-import { Gavel, ListTodo, Shapes, UsersRound } from "lucide-react"
 import { useMemo } from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import { Card, CardContent } from "@/components/ui/card"
 
 
 function WorldRecords() {
@@ -44,22 +42,14 @@ function WorldRecords() {
             <Header PageTitle="World Records" excludeBreadcrumbs/>
 
             {user?.moderator && 
-                <NavigationMenu className="m-2">
-                    <NavigationMenuList className="flex-wrap">
-                        <NavigationMenuItem>
-                        <Link to="/pending-submissions"><Button><ListTodo/> Pending submissions</Button></Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                        <Link to="/audit-log/general"><Button><Gavel/> General audit log</Button></Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                        <Link to="/categories"><Button><Shapes/> Categories</Button></Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                        <Link to="/users"><Button><UsersRound/> Users</Button></Link>
-                        </NavigationMenuItem>
-                    </NavigationMenuList>
-                </NavigationMenu>
+            <Card className="m-2">
+                <CardContent className="text-sidebar-primary *:hover:underline flex flex-row gap-4">
+                        <Link to="/pending-submissions">Pending submissions</Link>
+                        <Link to="/audit-log/general">General audit log</Link>
+                        <Link to="/categories">Categories</Link>
+                        <Link to="/users">Users</Link>
+                </CardContent>
+            </Card>
             }
 
             <CategoryQuerySelector query={categoryQuery} showAggregates/>

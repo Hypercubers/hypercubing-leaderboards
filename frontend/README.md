@@ -3,6 +3,7 @@
 The frontend is a React project built with TypeScript and Vite. It fetches data via JSON routes exposed in `hsc-leaderboard\src\api\json.rs`, and uses non JSON routes defined in `hsc-leaderboard/routes.rs`.
 
 ## Setup
+1. Copy contents of `frontend/env.example` into a new file called `.env.local`
 1. Install Node.js
 2. `npm install` to install dependencies (ignored by `.gitignore`)
 3. `npm run dev` to run the frontend on port `http://localhost:5173/`

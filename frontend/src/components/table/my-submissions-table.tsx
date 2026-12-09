@@ -5,9 +5,10 @@ import { Link, useNavigate } from "react-router-dom"
 import ProgramIcon from "../icon/program-icon"
 import { Check, Timer, X } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
+import EmptyData from "../empty-data"
 
 interface solveData {
-    FullSolves?: FullSolve[]
+    FullSolves: FullSolve[]
 }
 
 function getIconFromVerificationStatus(status: boolean|undefined) {
@@ -59,6 +60,13 @@ function getIconFromVerificationStatus(status: boolean|undefined) {
  */
 function MySubmissionsTable({FullSolves}: solveData) {
     const navigate = useNavigate()
+
+    if (FullSolves.length == 0) {
+        return (
+            <EmptyData word="submissions" />
+        )
+    }
+
     return (
         <Table className="table-fixed md:table-auto">
             <TableHeader>

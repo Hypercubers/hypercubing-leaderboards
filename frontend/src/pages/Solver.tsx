@@ -14,6 +14,7 @@ import { Gavel, ListTodo } from "lucide-react";
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Error from "./Error";
+import { Card, CardContent } from "@/components/ui/card";
 function Solver() {
 
     const [searchParams] = useSearchParams()
@@ -57,16 +58,12 @@ function Solver() {
                 <title>{`${solverQuery.data?.name} - Hypercubing Leaderboards`}</title>
 
                 {user?.moderator && 
-                    <NavigationMenu className="m-2">
-                        <NavigationMenuList className="flex-wrap">
-                            <NavigationMenuItem>
-                                <Link to={`/solver-submissions?id=${id}`}><Button><ListTodo/> User submissions</Button></Link>
-                            </NavigationMenuItem>
-                            <NavigationMenuItem>
-                                <Link to={`/audit-log/user?id=${id}`}><Button><Gavel/> User audit log</Button></Link>
-                            </NavigationMenuItem>
-                        </NavigationMenuList>
-                    </NavigationMenu>
+                    <Card className="m-2">
+                        <CardContent className="text-sidebar-primary *:hover:underline flex flex-row gap-4">
+                                <Link to={`/solver-submissions?id=${id}`}>User submissions</Link>
+                                <Link to={`/audit-log/user?id=${id}`}>User audit log</Link>
+                        </CardContent>
+                    </Card>
                 }
 
                 <CategoryQuerySelector query={categoryQuery}/>

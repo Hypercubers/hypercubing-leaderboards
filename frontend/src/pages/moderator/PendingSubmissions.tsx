@@ -49,6 +49,7 @@ function PendingSubmissions() {
     return (
         <>
             <Header PageTitle="Pending Submissions"/>
+            <title>{`Pending Submissions - Hypercubing Leaderboards`}</title>
 
             <Card className="m-2">
                 <CardHeader>

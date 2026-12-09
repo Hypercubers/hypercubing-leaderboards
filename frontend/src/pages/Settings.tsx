@@ -35,6 +35,7 @@ function Settings() {
     return (
         <>
             <Header PageTitle="Settings" hideSubmit/>
+            <title>{`Settings - Hypercubing Leaderboards`}</title>
 
             <div className="flex flex-col gap-4 m-2">
                 <Item variant="muted">

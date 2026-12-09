@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 function PrivacyPolicy() {
     return <>
         <Header PageTitle="Privacy Policy" />
+        <title>{`Privacy Policy - Hypercubing Leaderboards`}</title>
 
         <p className="pt-2 pb-2">
             This page explains how we collect and use your information. By creating an account, you agree to this policy.

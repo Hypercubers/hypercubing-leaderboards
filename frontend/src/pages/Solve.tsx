@@ -52,7 +52,22 @@ function Solve() {
         })
     }, [query.id])
 
-    const title = solve? `${solve.puzzle.name} ${solve.speed_cs? ` in ${html_render_time(solve.speed_cs)}`:""} ${solve.move_count? ` and ${solve.move_count} STM `:""} by ${solve.solver.name}` : `Solve ${query.id}`
+    function getTitle(): string {
+        if (solve?.speed_cs && solve?.move_count) {
+            return `${solve.puzzle.name} in ${html_render_time(solve.speed_cs)} and ${solve.move_count} STM by ${solve.solver.name}`
+        }
+        else if (solve?.speed_cs) {
+            return `${solve.puzzle.name} in ${html_render_time(solve.speed_cs)} by ${solve.solver.name}`
+        }
+        else if (solve?.move_count) {
+            return `${solve.puzzle.name} in ${solve.move_count} STM by ${solve.solver.name}`
+        }
+        else {
+            return `Solve ${query.id}`
+        }
+    }
+
+    const title = getTitle()
 
     const canEdit = user !== undefined && user !== null && (user.moderator || (solve && user.id === solve.solver.id))
 
@@ -79,6 +94,7 @@ function Solve() {
     return (
         <>
         <Header PageTitle={title} hideSubmit/>
+        <title>{`${title} - Hypercubing Leaderboards`}</title>
 
         {solve && 
         <>

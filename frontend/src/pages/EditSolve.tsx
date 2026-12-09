@@ -36,7 +36,9 @@ function EditSolve() {
             )}
             {canEdit && solve && (
                 <>
-                <Header PageTitle="Edit Solve" /><SolveForm
+                <Header PageTitle="Edit Solve" />
+                <title>{`Edit Solve - Hypercubing Leaderboards`}</title>
+                <SolveForm
                     initialValues={solveToFormValues(solve)}
                     submitLabel="Save changes"
                     onSubmit={async (value) => {

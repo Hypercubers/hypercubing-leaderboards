@@ -29,6 +29,7 @@ function UserAuditLog() {
     return (
         <>
             <Header PageTitle={`Audit Log for ${solverName?.name ?? `User ${query.id}`}`}/>
+            <title>{`${solverName?.name ?? `User ${query.id}`} - Audit Log - Hypercubing Leaderboards`}</title>
             {logs && <RenderedAuditLogEntryTable logs={logs}/> }
         </>
     )

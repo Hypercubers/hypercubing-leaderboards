@@ -54,6 +54,7 @@ function Solver() {
         ) : (
             <>
                 <Header PageTitle={solverQuery.data?.name ?? `Solver ${id}`}/>
+                <title>{`${solverQuery.data?.name} - Hypercubing Leaderboards`}</title>
 
                 {user?.moderator && 
                     <NavigationMenu className="m-2">

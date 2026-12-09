@@ -65,6 +65,7 @@ function Puzzle() {
         ) : (
             <>
                 <Header PageTitle={puzzle?.name ?? `Puzzle ${id}`} />
+                <title>{`${puzzle?.name} - Hypercubing Leaderboards`}</title>
             
                 <CategoryQuerySelector puzzleId={id} query={categoryQuery} />
 

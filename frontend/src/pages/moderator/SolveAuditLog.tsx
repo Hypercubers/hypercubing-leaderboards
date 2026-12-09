@@ -25,6 +25,7 @@ function SolveAuditLog() {
     return (
         <>
         <Header PageTitle={`Audit log for solve #${query.id}`}/>
+        <title>{`Solve #${query.id} - Audit Log - Hypercubing Leaderboards`}</title>
 
         {logs && <RenderedAuditLogEntryTable logs={logs}/> }
         </>

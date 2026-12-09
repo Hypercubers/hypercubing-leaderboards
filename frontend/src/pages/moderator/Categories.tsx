@@ -39,6 +39,7 @@ function Categories() {
     return (
         <>
             <Header PageTitle="Categories" hideSubmit/>
+            <title>{`Categories - Hypercubing Leaderboards`}</title>
 
             <p>BE VERY CAREFUL ON THIS PAGE. THERE IS NO UNDO BUTTON.</p>
             <p>If you need to delete any of these, contact a database administrator.</p>

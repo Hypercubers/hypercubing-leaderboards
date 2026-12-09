@@ -12,6 +12,7 @@ function SubmitSolve() {
     return (
         <>
             <Header PageTitle="Submit Solve"/>
+            <title>{`Submit Solve - Hypercubing Leaderboards`}</title>
 
             <div className="m-2">
                 <p>Read the <a className="text-sidebar-primary hover:underline" href="https://hypercubing.xyz/leaderboards/rules/">Hypercubing Leaderboard Submission Rules</a> before submitting. Additionally, note that: </p>

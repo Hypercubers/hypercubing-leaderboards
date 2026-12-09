@@ -18,6 +18,7 @@ function MySubmissions() {
     return (
         <>
             <Header PageTitle="My submissions"/>
+            <title>{`My submissions - Hypercubing Leaderboards`}</title>
             <MySubmissionsTable FullSolves={submissions ?? []}/>
         </>
     )

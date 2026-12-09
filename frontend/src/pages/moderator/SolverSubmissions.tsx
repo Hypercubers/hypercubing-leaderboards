@@ -25,6 +25,7 @@ function SolverSubmissions() {
     return (
         <>
             <Header PageTitle={`Submissions from ${submissions && submissions[0]?.solver?.name || `Solver ${query.id}`}`} />
+            <title>{`Submissions from ${submissions && submissions[0]?.solver?.name || `Solver ${query.id}`} - Hypercubing Leaderboards`}</title>
             <MySubmissionsTable FullSolves={submissions ?? []}/>
         </>
     )

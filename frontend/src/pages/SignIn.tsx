@@ -58,6 +58,7 @@ function SignIn() {
     return (
         <>
             <Header PageTitle="Sign In"/>
+            <title>{`Sign In - Hypercubing Leaderboards`}</title>
 
             <div className="flex justify-center align-center *:p-4">
 

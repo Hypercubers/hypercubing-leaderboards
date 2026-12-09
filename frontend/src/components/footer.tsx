@@ -26,8 +26,8 @@ function Footer() {
     return (
 		<footer className="md:mt-10 mt-4">
 			<div className="flex flex-col gap-6 py-6 items-center">
-				<nav className="bg-accent p-1 pl-3 pr-3 rounded-4xl">
-					<ul className="flex flex-wrap gap-2 font-medium text-sm md:gap-6">
+				<nav className="bg-accent p-1 px-2 rounded-4xl">
+					<ul className="flex flex-wrap gap-1 font-medium text-sm md:gap-6">
                         <Button asChild size="icon" variant="ghost">
 								<a href={"/"}>
                                     <img className="h-6" src="https://hypercubing.xyz/assets/images/favicon.ico"/>

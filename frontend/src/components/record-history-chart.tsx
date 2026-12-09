@@ -164,7 +164,7 @@ function RecordHistoryChart({history}: props) {
             {historyData.length > 0 ?
                 <>
                 <div ref={chartRef} className="w-full">
-                <ChartContainer className="aspect-[32/9]" config={chartConfig}>
+                <ChartContainer className="md:aspect-[32/9] aspect-video" config={chartConfig}>
                     <LineChart
                         data={historyData}
                         margin={{

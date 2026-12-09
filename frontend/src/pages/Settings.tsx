@@ -4,7 +4,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Item, ItemContent, ItemDescription, ItemFooter, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { useAuth } from "@/lib/auth-context"
 import { updateName } from "@/lib/api/users"
 import { AtSign, Lock, UserRound } from "lucide-react"
@@ -65,6 +65,9 @@ function Settings() {
                             <ItemTitle>Email</ItemTitle>
                             <ItemDescription>{user?.email || "no email found"}</ItemDescription>
                         </ItemContent>
+                        <ItemFooter>
+                            <p>Contact <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a> to change your email.</p>
+                        </ItemFooter>
                     </Item>
                 }
 
@@ -87,6 +90,9 @@ function Settings() {
                                     </div>
                                 </div>
                             </ItemDescription>
+                            <ItemFooter>
+                                <p>Contact <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a> to change your Discord account.</p>
+                            </ItemFooter>
                         </ItemContent>
                     </Item>
                 }

@@ -2,6 +2,7 @@ import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 import { format } from "date-fns"
 import type { CategoryQuery, FullSolve, SolveData, SolveFlags, Event } from "./api/solves";
+import type { Puzzle, Variant } from "./api/puzzles";
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
@@ -90,15 +91,19 @@ export function get_youtube_id(link: string): string {
     }
 }
 
-export function puz_flags(flags: SolveFlags): string {
-    let suffix = ""
 
-    if (flags.average) suffix = "Average"
-    if (flags.blind) suffix = "Blindfolded"
-    if (flags.one_handed) suffix = "One-handed"
-    if (flags.computer_assisted) suffix = "Fewest Moves (computer assisted)"
-
-    return suffix
+export function event_name_from_fullsolve(solve: FullSolve): string {
+    return `
+    ${solve.flags.one_handed ? " (one-handed)" : ""}
+    ${solve.variant?.prefix ?? ""}
+    ${solve.puzzle.name}
+    ${solve.variant?.suffix ?? ""}
+    ${solve.flags.average ? " (average)" : ""}
+    ${solve.flags.blind ? " (blindfolded)" : ""}
+    ${solve.flags.filters ? solve.flags.filters == solve.puzzle.primary_filters ? "" : "(filters)"  : "(no filters)"}
+    ${solve.flags.macros ? " (macros)" : ""}
+    ${solve.flags.computer_assisted ? " (computer assisted)" : ""}
+    `
 }
 
 

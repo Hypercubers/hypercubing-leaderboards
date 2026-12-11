@@ -1,7 +1,7 @@
 import type { FullSolve } from "@/lib/api/solves"
 import { Table, TableBody, TableCell, TableRow } from "../ui/table"
 import { Link } from "react-router-dom"
-import { html_render_date, html_render_time } from "@/lib/utils"
+import { html_render_date, html_render_time, event_name_from_fullsolve } from "@/lib/utils"
 import { Attachment, AttachmentActions, AttachmentContent, AttachmentMedia, AttachmentTitle } from "../ui/attachment"
 import { ArrowDownToLine, FileTextIcon } from "lucide-react"
 import { Button } from "../ui/button"
@@ -31,7 +31,7 @@ function SolveTable({ solve }: SolveTableProps) {
                     <TableCell>Puzzle</TableCell>
                     <TableCell>
                         <Link className="text-sidebar-primary hover:underline" to={`/puzzle?id=${solve.puzzle.id}`}>
-                            {solve.puzzle.name}
+                            {event_name_from_fullsolve(solve)}
                         </Link>
                     </TableCell>
                 </TableRow>

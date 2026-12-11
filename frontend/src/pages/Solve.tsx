@@ -6,7 +6,7 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 import { useAuth } from "@/lib/auth-context";
 import { getSolve, getSolveLogs, verifySolve, type FullSolve } from "@/lib/api/solves"
 import type { RenderedAuditLogEntry } from "@/lib/api/audit";
-import { get_youtube_id, html_render_time } from "@/lib/utils";
+import { get_youtube_id, html_render_time, event_name_from_fullsolve } from "@/lib/utils";
 import { Check, Gavel, Pencil, Timer, X } from "lucide-react";
 import { useState, useEffect } from "react"
 import { Link, useSearchParams } from "react-router-dom"
@@ -54,13 +54,13 @@ function Solve() {
 
     function getTitle(): string {
         if (solve?.speed_cs && solve?.move_count) {
-            return `${solve.puzzle.name} in ${html_render_time(solve.speed_cs)} and ${solve.move_count} STM by ${solve.solver.name}`
+            return `${event_name_from_fullsolve(solve)} in ${html_render_time(solve.speed_cs)} and ${solve.move_count} STM by ${solve.solver.name}`
         }
         else if (solve?.speed_cs) {
-            return `${solve.puzzle.name} in ${html_render_time(solve.speed_cs)} by ${solve.solver.name}`
+            return `${event_name_from_fullsolve(solve)} in ${html_render_time(solve.speed_cs)} by ${solve.solver.name}`
         }
         else if (solve?.move_count) {
-            return `${solve.puzzle.name} in ${solve.move_count} STM by ${solve.solver.name}`
+            return `${event_name_from_fullsolve(solve)} in ${solve.move_count} STM by ${solve.solver.name}`
         }
         else {
             return `Solve ${query.id}`

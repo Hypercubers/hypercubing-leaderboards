@@ -116,9 +116,9 @@ export async function updateVariant(data: UpdateVariantData) {
             prefix: data.prefix.trim(),
             suffix: data.suffix.trim(),
             abbr: data.abbr.trim(),
-            material_by_default: data.material_by_default,
-            primary_filters: data.primary_filters,
-            primary_macros: data.primary_macros,
+            material: data.material_by_default,
+            filters: data.primary_filters,
+            macros: data.primary_macros,
             audit_log_comment: data.audit_log_comment?.trim() || undefined
         }), credentials: "include"
     })

@@ -6,7 +6,7 @@ import DistinctTable from "@/components/table/distinct-table"
 import RecordTable from "@/components/table/record-table"
 import { useAuth } from "@/lib/auth-context"
 import { getDistinctRecords, getWorldRecords } from "@/lib/api/solves"
-import { url_params_to_category_query } from "@/lib/utils"
+import { category_query_to_url_params, url_params_to_category_query } from "@/lib/utils"
 import { useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { Link, useSearchParams } from "react-router-dom"
@@ -72,7 +72,7 @@ function WorldRecords() {
                     ) : worldRecordsQuery.isError ? (
                         <ErrorData word="world records" />
                     ) : (
-                        <RecordTable Records={worldRecordsQuery.data ?? []} isFmc={searchParams.get("event") === "fmc" || searchParams.get("event") === "fmcca"}/>
+                        <RecordTable params={category_query_to_url_params(categoryQuery)} Records={worldRecordsQuery.data ?? []} isFmc={searchParams.get("event") === "fmc" || searchParams.get("event") === "fmcca"}/>
                     )}
                 </>
             }

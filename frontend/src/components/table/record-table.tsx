@@ -8,11 +8,12 @@ import EmptyData from "../empty-data"
 
 
 interface solveData {
+    params?: string,
     Records: WorldRecord[],
     isFmc: boolean,
 }
 
-function RecordTable({Records, isFmc}: solveData) {
+function RecordTable({params, Records, isFmc}: solveData) {
     const navigate = useNavigate()
     if (Records.length == 0) {
         return (
@@ -34,7 +35,7 @@ function RecordTable({Records, isFmc}: solveData) {
                 {Records.map((rec) => (
                     <TableRow className="*:p-2" onClick={() =>  navigate(`/solve?id=${rec[1].id}`)}>
                         <TableCell className="text-sidebar-primary hover:underline truncate">
-                            <Link to={`/puzzle?id=${rec[1].puzzle.id}`} onClick={(e) => e.stopPropagation()}>
+                            <Link to={`/puzzle?id=${rec[1].puzzle.id}${params? "&" : ""}${params}`} onClick={(e) => e.stopPropagation()}>
                                 {`${puz_name(rec[0])}`}
                             </Link>
                         </TableCell>

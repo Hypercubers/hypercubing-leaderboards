@@ -34,7 +34,7 @@ function FullSolveTable({FullSolves, isFmc}: solveData) {
             {FullSolves &&
             <TableBody>
                 {FullSolves.map((s) => (
-                    <TableRow className="*:p-2" onClick={() => navigate(`/solve?id=${s.id}`)}>
+                    <TableRow key={s.id} className="*:p-2" onClick={() => navigate(`/solve?id=${s.id}`)}>
                         <TableCell className="text-sidebar-primary hover:underline truncate" onClick={(e) => e.stopPropagation()}>
                             <Link to={`/solver?id=${s.solver.id}`} onClick={(e) => e.stopPropagation()}>
                                 {s.solver.name}

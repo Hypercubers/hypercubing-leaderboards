@@ -35,7 +35,7 @@ function PbTable({PBs, isFmc}: solveData) {
             </TableHeader>
             <TableBody>
                 {PBs.map((solve) => (
-                    <TableRow className="*:p-2" onClick={() => navigate(`/solve?id=${solve[1].solve.id}`)}>
+                    <TableRow key={solve[1].solve.id} className="*:p-2" onClick={() => navigate(`/solve?id=${solve[1].solve.id}`)}>
                         <TableCell className="text-sidebar-primary hover:underline truncate">
                             <Link to={`/puzzle?id=${solve[1].solve.puzzle.id}`} onClick={(e) => e.stopPropagation()}>
                                 {solve[1].solve.puzzle.name}

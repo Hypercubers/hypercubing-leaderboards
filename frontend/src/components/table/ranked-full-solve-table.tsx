@@ -36,7 +36,7 @@ function RankedFullSolveTable({RankedSolves, isFmc}: solveData) {
             {RankedSolves &&
             <TableBody>
                 {RankedSolves.map((s) => (
-                    <TableRow className="*:p-2" onClick={() => navigate(`/solve?id=${s.solve.id}`)}>
+                    <TableRow key={s.solve.id} className="*:p-2" onClick={() => navigate(`/solve?id=${s.solve.id}`)}>
                         <TableCell className="inline-flex items-center justify-end md:w-full">
                             <RankIcon rank={s.rank}/>
                             &nbsp;{s.rank}

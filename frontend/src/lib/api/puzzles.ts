@@ -132,8 +132,8 @@ export async function updatePuzzle(data: UpdatePuzzleData) {
             name: data.name.trim(),
             hsc_id: data.hsc_id?.trim() || undefined,
             autoverifiable: data.autoverifiable,
-            primary_filters: data.primary_filters,
-            primary_macros: data.primary_macros,
+            filters: data.primary_filters,
+            macros: data.primary_macros,
             audit_log_comment: data.audit_log_comment?.trim() || undefined
         }), credentials: "include"
     })

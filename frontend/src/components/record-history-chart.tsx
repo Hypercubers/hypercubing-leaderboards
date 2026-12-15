@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Brush, CartesianGrid, Line, LineChart, ReferenceArea, XAxis, YAxis } from "recharts"
 import { ChartContainer, ChartTooltip, type ChartConfig } from "./ui/chart"
 import { Button } from "./ui/button"
@@ -17,6 +17,17 @@ const chartConfig = {
         color: "var(--chart-2)",
     },
 } satisfies ChartConfig
+
+const historyDataKeys = new WeakMap<object, symbol>()
+
+function getHistoryDataKey(data: object) {
+    let key = historyDataKeys.get(data)
+    if (!key) {
+        key = Symbol()
+        historyDataKeys.set(data, key)
+    }
+    return key
+}
 
 interface props {
     history: FullSolve[]
@@ -53,11 +64,30 @@ function RecordHistoryChart({history}: props) {
 
     const valueKey: "movecount" | "time" = isFMC ? "movecount" : "time"
 
+    const dataKey = getHistoryDataKey(historyData)
     const lastIndex = Math.max(0, historyData.length - 1)
     const showDots = historyData.length <= 250
-    const [visibleRange, setVisibleRange] = useState({ start: 0, end: lastIndex })
-    const [selection, setSelection] = useState<{ start: number; end: number } | null>(null)
-    const [selecting, setSelecting] = useState(false)
+    const [rangeState, setRangeState] = useState<{
+        dataKey: symbol
+        start: number
+        end: number
+    } | null>(null)
+    const visibleRange = useMemo(
+        () => rangeState?.dataKey === dataKey ? rangeState : { start: 0, end: lastIndex },
+        [rangeState, dataKey, lastIndex],
+    )
+    const setVisibleRange = useCallback((range: { start: number; end: number }) => {
+        setRangeState({ dataKey, ...range })
+    }, [dataKey])
+
+    const [selectionState, setSelectionState] = useState<{
+        dataKey: symbol
+        selection: { start: number; end: number } | null
+        selecting: boolean
+    } | null>(null)
+    const currentSelectionState = selectionState?.dataKey === dataKey ? selectionState : null
+    const selection = currentSelectionState?.selection ?? null
+    const selecting = currentSelectionState?.selecting ?? false
     const selectionRef = useRef<{ start: number; end: number } | null>(null)
     const selectionFrame = useRef<number | null>(null)
     const chartRef = useRef<HTMLDivElement>(null)
@@ -71,10 +101,7 @@ function RecordHistoryChart({history}: props) {
     }, [historyData])
 
     useEffect(() => {
-        setVisibleRange({ start: 0, end: Math.max(0, historyData.length - 1) })
         selectionRef.current = null
-        setSelection(null)
-        setSelecting(false)
         return () => {
             if (selectionFrame.current !== null) {
                 cancelAnimationFrame(selectionFrame.current)
@@ -113,8 +140,9 @@ function RecordHistoryChart({history}: props) {
             })
         }
         selectionRef.current = null
-        setSelection(null)
-        setSelecting(false)
+        if (selecting) {
+            setSelectionState({ dataKey, selection: null, selecting: false })
+        }
     }
 
     useEffect(() => {
@@ -154,7 +182,7 @@ function RecordHistoryChart({history}: props) {
 
         chartElement.addEventListener("wheel", handleWheel, { passive: false })
         return () => chartElement.removeEventListener("wheel", handleWheel)
-    }, [historyData.length, visibleRange.start, visibleRange.end])
+    }, [historyData.length, setVisibleRange, visibleRange])
 
     const resetRange = () => {
         setVisibleRange({ start: 0, end: lastIndex })
@@ -177,8 +205,7 @@ function RecordHistoryChart({history}: props) {
                             if (index < 0) return
                             const nextSelection = { start: index, end: index }
                             selectionRef.current = nextSelection
-                            setSelection(nextSelection)
-                            setSelecting(true)
+                            setSelectionState({ dataKey, selection: nextSelection, selecting: true })
                         }}
                         onMouseMove={(event) => {
                             if (!selecting) return
@@ -189,7 +216,11 @@ function RecordHistoryChart({history}: props) {
                                 if (selectionFrame.current === null) {
                                     selectionFrame.current = requestAnimationFrame(() => {
                                         selectionFrame.current = null
-                                        setSelection(selectionRef.current)
+                                        setSelectionState({
+                                            dataKey,
+                                            selection: selectionRef.current,
+                                            selecting: true,
+                                        })
                                     })
                                 }
                             }

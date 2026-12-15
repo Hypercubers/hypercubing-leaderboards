@@ -1,10 +1,11 @@
-import { html_render_date, html_render_time } from "@/lib/utils"
+import { html_render_date } from "@/lib/utils"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table"
 import type { PB } from "@/lib/api/solves"
 import { Link, useNavigate } from "react-router-dom"
 import ProgramIcon from "../icon/program-icon"
 import RankIcon from "../icon/rank-icon"
 import EmptyData from "../empty-data"
+import DurationCS from "../duration-cs"
 
 interface solveData {
     PBs: PB[],
@@ -48,7 +49,7 @@ function PbTable({PBs, isFmc}: solveData) {
                         <TableCell className="text-right">
                             { isFmc ?
                             solve[1].solve.move_count :
-                            solve[1].solve.speed_cs && html_render_time(solve[1].solve.speed_cs)}
+                            solve[1].solve.speed_cs && <DurationCS cs={solve[1].solve.speed_cs} />}
                         </TableCell>
                         <TableCell className="hidden md:table-cell text-center">{html_render_date(solve[1].solve.solve_date)}</TableCell>
                         <TableCell className="hidden md:inline-flex items-center"><ProgramIcon abbr={solve[1].solve.program.abbr}/>&nbsp;{solve[1].solve.program.abbr}</TableCell>

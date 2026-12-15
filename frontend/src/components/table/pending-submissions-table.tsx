@@ -1,10 +1,11 @@
 import type { FullSolve } from "@/lib/api/solves"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table"
-import { html_render_date, html_render_time } from "@/lib/utils"
+import { html_render_date } from "@/lib/utils"
 import ProgramIcon from "../icon/program-icon"
 import { Check, Timer, X } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
 import { Link, useNavigate } from "react-router"
+import DurationCS from "../duration-cs"
 
 
 interface PendingSubmissionsTableProps {
@@ -85,7 +86,7 @@ function PendingSubmissionsTable({ submissions }: PendingSubmissionsTableProps) 
                             </TableCell>
                             <TableCell className="text-right">
                                 <div className="inline-flex items-center justify-end gap-2 w-full">
-                                    {s.speed_cs && html_render_time(s.speed_cs)}
+                                    {s.speed_cs && <DurationCS cs={s.speed_cs} />}
                                     {s.speed_cs && getIconFromVerificationStatus(s.speed_verified)}
                                 </div>
                             </TableCell>

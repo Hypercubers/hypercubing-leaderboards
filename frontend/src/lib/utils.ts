@@ -1,8 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 import { format } from "date-fns"
-import type { CategoryQuery, FullSolve, SolveData, SolveFlags, Event } from "./api/solves";
-import type { Puzzle, Variant } from "./api/puzzles";
+import type { CategoryQuery, FullSolve, SolveData, Event } from "./api/solves";
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
@@ -54,6 +53,19 @@ export function html_render_time(time_cs: number): string {
     }
 }
 
+/**
+ * 
+ * @param time_cs time of the solve in centiseconds
+ * @returns object containing time parts broken up by unit. day, hour, minute, second, centisecond
+ */
+export function getDurationParts(time_cs: number) {
+    const cs = Math.trunc(time_cs % 100);
+    const s = Math.trunc((time_cs / 100) % 60);
+    const m = Math.trunc((time_cs / (100 * 60)) % 60);
+    const h = Math.trunc((time_cs / (100 * 60 * 60)) % 24);
+    const d = Math.trunc(time_cs / (100 * 60 * 60 * 24));
+    return { cs: cs, s: s, m: m, h: h, d: d }
+}
 /**
  *
  * @param solve_date string of solve_date from the backend

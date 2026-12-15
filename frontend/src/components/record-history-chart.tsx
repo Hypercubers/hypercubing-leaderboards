@@ -3,8 +3,9 @@ import { Brush, CartesianGrid, Line, LineChart, ReferenceArea, XAxis, YAxis } fr
 import { ChartContainer, ChartTooltip, type ChartConfig } from "./ui/chart"
 import { Button } from "./ui/button"
 import type { FullSolve } from "@/lib/api/solves"
-import { chart_render_time, html_render_time, html_render_date } from "@/lib/utils"
+import { chart_render_time, html_render_date } from "@/lib/utils"
 import { useSearchParams } from "react-router-dom"
+import DurationCS from "./duration-cs"
 
 const chartConfig = {
     time: {
@@ -261,7 +262,7 @@ function RecordHistoryChart({history}: props) {
                                                     <span className="font-semibold tabular-nums">
                                                         {isFMC
                                                             ? row.movecount
-                                                            : html_render_time(Number(row.time))}
+                                                            : <DurationCS cs={Number(row.time)} />}
                                                     </span>
                                                 <div className="pt-1 text-xs text-muted-foreground">
                                                     {html_render_date((row.date))}

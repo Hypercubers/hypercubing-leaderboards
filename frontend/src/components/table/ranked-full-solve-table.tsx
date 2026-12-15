@@ -1,10 +1,11 @@
-import { html_render_date, html_render_time } from "@/lib/utils"
+import { html_render_date } from "@/lib/utils"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table"
 import type { RankedFullSolve } from "@/lib/api/solves"
 import { Link, useNavigate } from "react-router-dom"
 import ProgramIcon from "../icon/program-icon"
 import RankIcon from "../icon/rank-icon"
 import EmptyData from "../empty-data"
+import DurationCS from "../duration-cs"
 
 interface solveData {
     RankedSolves: RankedFullSolve[],
@@ -49,7 +50,7 @@ function RankedFullSolveTable({RankedSolves, isFmc}: solveData) {
                         <TableCell className="text-right">
                             { isFmc ?
                             s.solve.move_count && s.solve.move_count :
-                            s.solve.speed_cs && html_render_time(s.solve.speed_cs)}
+                            s.solve.speed_cs && <DurationCS cs={s.solve.speed_cs} />}
                         </TableCell>
                         <TableCell className="hidden md:table-cell text-center">{html_render_date(s.solve.solve_date)}</TableCell>
                         <TableCell className="hidden md:inline-flex items-center"><ProgramIcon abbr={s.solve.program.abbr}/>&nbsp;{s.solve.program.abbr}</TableCell>

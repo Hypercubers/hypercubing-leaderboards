@@ -1,12 +1,13 @@
 import type { FullSolve } from "@/lib/api/solves"
 import { Table, TableBody, TableCell, TableRow } from "../ui/table"
 import { Link } from "react-router-dom"
-import { html_render_date, html_render_time, event_name_from_fullsolve } from "@/lib/utils"
+import { html_render_date, event_name_from_fullsolve } from "@/lib/utils"
 import { Attachment, AttachmentActions, AttachmentContent, AttachmentMedia, AttachmentTitle } from "../ui/attachment"
 import { ArrowDownToLine, FileTextIcon } from "lucide-react"
 import { Button } from "../ui/button"
 import ProgramIcon from "../icon/program-icon"
 import { useAuth } from "@/lib/auth-context"
+import DurationCS from "../duration-cs"
 
 
 interface SolveTableProps {
@@ -38,7 +39,7 @@ function SolveTable({ solve }: SolveTableProps) {
                 {solve.speed_cs &&
                     <TableRow>
                         <TableCell>Time</TableCell>
-                        <TableCell>{html_render_time(solve.speed_cs)}</TableCell>
+                        <TableCell>{<DurationCS cs={solve.speed_cs} />}</TableCell>
                     </TableRow>
                 }
                 {solve.move_count &&

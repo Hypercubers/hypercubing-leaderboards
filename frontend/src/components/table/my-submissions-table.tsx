@@ -1,4 +1,4 @@
-import { html_render_date, html_render_time } from "@/lib/utils"
+import { html_render_date } from "@/lib/utils"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table"
 import type { FullSolve } from "@/lib/api/solves"
 import { Link, useNavigate } from "react-router-dom"
@@ -6,6 +6,7 @@ import ProgramIcon from "../icon/program-icon"
 import { Check, Timer, X } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
 import EmptyData from "../empty-data"
+import DurationCS from "../duration-cs"
 
 interface solveData {
     FullSolves: FullSolve[]
@@ -89,7 +90,7 @@ function MySubmissionsTable({FullSolves}: solveData) {
                         </TableCell>
                         <TableCell>
                             <div className="inline-flex items-center justify-end gap-2 w-full">
-                                {s.speed_cs && html_render_time(s.speed_cs)}
+                                {s.speed_cs && <DurationCS cs={s.speed_cs} />}
                                 {s.speed_cs && getIconFromVerificationStatus(s.speed_verified)}
                             </div>
                         </TableCell>

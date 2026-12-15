@@ -1,9 +1,10 @@
-import { html_render_date, html_render_time, puz_name } from "@/lib/utils"
+import { html_render_date, puz_name } from "@/lib/utils"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table"
 import ProgramIcon from "../icon/program-icon"
 import { Link, useNavigate } from "react-router-dom"
 import type { WorldRecord } from "@/lib/api/solves"
 import EmptyData from "../empty-data"
+import DurationCS from "../duration-cs"
 
 
 
@@ -49,7 +50,7 @@ function RecordTable({params, Records, isFmc}: solveData) {
                         <TableCell className="text-right">
                             {isFmc ?
                             rec[1].move_count && rec[1].move_count :
-                            rec[1].speed_cs && html_render_time(rec[1].speed_cs)}
+                            rec[1].speed_cs && <DurationCS cs={rec[1].speed_cs} />}
                         </TableCell>
 
                         <TableCell className="hidden md:table-cell text-center">{html_render_date(rec[1].solve_date)}</TableCell>

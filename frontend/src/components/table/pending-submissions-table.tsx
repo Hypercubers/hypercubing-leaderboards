@@ -73,7 +73,7 @@ function PendingSubmissionsTable({ submissions }: PendingSubmissionsTableProps) 
             {submissions && 
                 <TableBody>
                     {submissions.length > 0 ? submissions.map((s) => (
-                        <TableRow onClick={()=> navigate(`/solve?id=${s.id}`)} className="*:p-2" key={s.id}>
+                        <TableRow onClick={()=> navigate(`/solve?id=${s.id}`)} className="*:p-2 hover:cursor-pointer" key={s.id}>
                             <TableCell className="link truncate">
                                 <Link to={`/puzzle?id=${s.puzzle.id}`} onClick={(e) => e.stopPropagation()}>
                                     {s.puzzle.name}

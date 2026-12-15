@@ -169,6 +169,10 @@ pub(crate) fn router() -> axum::Router<AppState> {
             "/json/all-puzzles-leaderboard",
             get(api::json::get_json_all_puzzles_leaderboard),
         )
+        .route(
+            "/json/all-puzzles-leaderboard/grouped",
+            get(api::json::get_json_grouped_all_puzzles_leaderboard),
+        )
         .route("/json/distinct_puzzles_leaderboards",
         get(api::json::get_json_distinct_puzzles_leaderboards)
         )
@@ -183,6 +187,10 @@ pub(crate) fn router() -> axum::Router<AppState> {
         .route(
             "/json/puzzle",
             get(api::json::get_json_puzzle),
+        )
+        .route(
+            "/json/user/pbs/grouped",
+            get(api::json::get_json_grouped_user_pbs),
         )
         .route(
             "/json/user/pbs",

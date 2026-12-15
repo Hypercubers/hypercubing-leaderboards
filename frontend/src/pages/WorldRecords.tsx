@@ -5,7 +5,7 @@ import Loading from "@/components/loading"
 import DistinctTable from "@/components/table/distinct-table"
 import RecordTable from "@/components/table/record-table"
 import { useAuth } from "@/lib/auth-context"
-import { getDistinctRecords, getWorldRecords } from "@/lib/api/solves"
+import { getDistinctRecords, getGroupedWorldRecords } from "@/lib/api/solves"
 import { category_query_to_url_params, url_params_to_category_query } from "@/lib/utils"
 import { useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
@@ -24,10 +24,11 @@ function WorldRecords() {
     )
 
     const isDistinct = categoryQuery.distinct
+    const isFmc = searchParams.get("event") === "fmc" || searchParams.get("event") === "fmcca"
 
     const worldRecordsQuery = useQuery({
         queryKey: ["world-records", searchParams.toString()],
-        queryFn: () => getWorldRecords(categoryQuery),
+        queryFn: () => getGroupedWorldRecords(categoryQuery),
         enabled: !isDistinct,
     })
     
@@ -72,7 +73,16 @@ function WorldRecords() {
                     ) : worldRecordsQuery.isError ? (
                         <ErrorData word="world records" />
                     ) : (
-                        <RecordTable params={category_query_to_url_params(categoryQuery)} Records={worldRecordsQuery.data ?? []} isFmc={searchParams.get("event") === "fmc" || searchParams.get("event") === "fmcca"}/>
+                        worldRecordsQuery.data && worldRecordsQuery.data.length > 0 ? (
+                            worldRecordsQuery.data.map((group) => (
+                                <div className="mb-4" key={group.group_name}>
+                                    <h3 className="px-2">{group.group_name}</h3>
+                                    <RecordTable params={category_query_to_url_params(categoryQuery)} Records={group.records} isFmc={isFmc}/>
+                                </div>
+                            ))
+                        ) : (
+                            <RecordTable params={category_query_to_url_params(categoryQuery)} Records={[]} isFmc={isFmc}/>
+                        )
                     )}
                 </>
             }

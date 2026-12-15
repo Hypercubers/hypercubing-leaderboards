@@ -5,7 +5,7 @@ import Loading from "@/components/loading";
 import PbTable from "@/components/table/pb-table";
 import { useAuth } from "@/lib/auth-context";
 import { getUser } from "@/lib/api/users";
-import { getUserPbs } from "@/lib/api/solves";
+import { getGroupedUserPbs } from "@/lib/api/solves";
 import { url_params_to_category_query } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
@@ -32,9 +32,11 @@ function Solver() {
 
     const solverPbsQuery = useQuery({
         queryKey: ["solver-pbs", id, categoryQuery],
-        queryFn: () => getUserPbs(id, categoryQuery),
+        queryFn: () => getGroupedUserPbs(id, categoryQuery),
         enabled: !!id,
     })
+
+    const isFmc = searchParams.get("event") === "fmc" || searchParams.get("event") === "fmcca"
 
     if (!id) {
         return <Error code="404" msg="Not Found. No solver ID provided."/>
@@ -70,7 +72,16 @@ function Solver() {
                 ) : solverPbsQuery.isError ? (
                     <ErrorData word="solves"/>
                 ) : (
-                    <PbTable PBs={solverPbsQuery.data ?? []} isFmc={searchParams.get("event") === "fmc" || searchParams.get("event") === "fmcca"}/>
+                    solverPbsQuery.data && solverPbsQuery.data.length > 0 ? (
+                        solverPbsQuery.data.map((group) => (
+                            <div className="mb-4" key={group.group_name}>
+                                <h3 className="px-2">{group.group_name}</h3>
+                                <PbTable PBs={group.records} isFmc={isFmc}/>
+                            </div>
+                        ))
+                    ) : (
+                        <PbTable PBs={[]} isFmc={isFmc}/>
+                    )
                 )}
 
             </>

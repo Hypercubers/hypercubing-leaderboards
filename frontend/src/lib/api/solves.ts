@@ -81,6 +81,11 @@ export type RankedFullSolve = {
 
 export type WorldRecord = [Event, FullSolve]
 
+export type GroupedWorldRecords = {
+    group_name: string,
+    records: WorldRecord[],
+}
+
 export type MainPageCategory = {
     Speed: {
         puzzle: number,
@@ -93,6 +98,11 @@ export type MainPageCategory = {
 }
 
 export type PB = [MainPageCategory, RankedFullSolve]
+
+export type GroupedPBs = {
+    group_name: string,
+    records: PB[],
+}
 
 export type CategoryQuery = {
     distinct: boolean,
@@ -164,6 +174,10 @@ export async function getWorldRecords(query: CategoryQuery | undefined): Promise
     return getJson<WorldRecord[]>(`/json/all-puzzles-leaderboard?${category_query_to_url_params(query)}`)
 }
 
+export async function getGroupedWorldRecords(query: CategoryQuery | undefined): Promise<GroupedWorldRecords[]|null> {
+    return getJson<GroupedWorldRecords[]>(`/json/all-puzzles-leaderboard/grouped?${category_query_to_url_params(query)}`)
+}
+
 export async function getDistinctRecords(): Promise<Distinct[]|null> {
     return getJson<Distinct[]>("/json/distinct_puzzles_leaderboards")
 }
@@ -186,6 +200,10 @@ export async function getPuzzleSolves(id: number, query: CategoryQuery | undefin
 
 export async function getUserPbs(id: number, query: CategoryQuery | undefined): Promise<PB[]|null> {
     return getJson<PB[]>(`/json/user/pbs?id=${id}&${category_query_to_url_params(query)}`)
+}
+
+export async function getGroupedUserPbs(id: number, query: CategoryQuery | undefined): Promise<GroupedPBs[]|null> {
+    return getJson<GroupedPBs[]>(`/json/user/pbs/grouped?id=${id}&${category_query_to_url_params(query)}`)
 }
 
 // id was optional for some reason

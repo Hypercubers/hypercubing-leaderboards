@@ -17,7 +17,7 @@ function Header({PageTitle, hideSubmit}: props) {
     return (
         <>
             <header className="flex flex-col md:mb-10">
-                <a className="text-sidebar-primary hover:underline text-2xl md:text-4xl text-center md:text-left mt-5 mb-5" href="/">Hypercubing Leaderboards</a>
+                <a className="link text-2xl md:text-4xl text-center md:text-left mt-5 mb-5" href="/">Hypercubing Leaderboards</a>
                 <NavigationMenu>
                     <NavigationMenuList className="flex-wrap">
                         <NavigationMenuItem>
@@ -41,7 +41,7 @@ function Header({PageTitle, hideSubmit}: props) {
             </header>
             {PageTitle && (
                 <div className="flex flex-col md:flex-row">
-                    <h1 className="text-4xl md:text-left text-center">{PageTitle}</h1>
+                    <h1 className="md:text-left text-center">{PageTitle}</h1>
                     {!hideSubmit && (
                         <div className="md:ml-auto flex items-center justify-center gap-3 p-2">
                             <Link to="https://hypercubing.xyz/leaderboard-rules/" >
@@ -51,7 +51,6 @@ function Header({PageTitle, hideSubmit}: props) {
                                 <Button><CirclePlus/> Submit Solve</Button>
                             </Link>
                         </div>
-                        
                     )}
                 </div>
             )}

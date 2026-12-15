@@ -31,7 +31,7 @@ function DistinctTable({Records}: solveData) {
                 {Records.map((record) => (
                     <TableRow key={record[1].id} className="*:p-2">
                         <TableCell>{record[0]}</TableCell>
-                        <TableCell className="text-sidebar-primary hover:underline">
+                        <TableCell className="link">
                             <Link to={`/solver?id=${record[1].id}`} onClick={(e) => e.stopPropagation()}>
                                 {record[1].name || record[1].id.toString()}
                             </Link>

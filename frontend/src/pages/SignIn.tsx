@@ -144,8 +144,8 @@ function SignIn() {
                             </Card>
                         </TabsContent>
                         <FieldDescription className="w-full max-w-md text-center">
-                            <p>Trouble signing in? Email <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a>.</p>
-                            <p>By signing in, you agree to our <a className="text-sidebar-primary hover:underline" href="/privacy-policy">Privacy Policy</a>.</p>
+                            <p>Trouble signing in? Email <a className="link" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a>.</p>
+                            <p>By signing in, you agree to our <a className="link" href="/privacy-policy">Privacy Policy</a>.</p>
                         </FieldDescription>
 
                         <Turnstile

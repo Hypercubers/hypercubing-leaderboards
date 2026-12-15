@@ -34,13 +34,13 @@ function RecordTable({params, Records, isFmc}: solveData) {
             <TableBody>
                 {Records.map((rec) => (
                     <TableRow key={rec[1].id} className="*:p-2" onClick={() =>  navigate(`/solve?id=${rec[1].id}`)}>
-                        <TableCell className="text-sidebar-primary hover:underline truncate">
+                        <TableCell className="link truncate">
                             <Link to={`/puzzle?id=${rec[1].puzzle.id}${params? "&" : ""}${params}`} onClick={(e) => e.stopPropagation()}>
                                 {`${puz_name(rec[0])}`}
                             </Link>
                         </TableCell>
 
-                        <TableCell className="text-sidebar-primary hover:underline truncate">
+                        <TableCell className="link truncate">
                             <Link to={`/solver?id=${rec[1].solver.id}`} onClick={(e) => e.stopPropagation()}>
                                 {rec[1].solver.name}
                             </Link>

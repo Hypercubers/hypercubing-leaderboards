@@ -82,7 +82,7 @@ function MySubmissionsTable({FullSolves}: solveData) {
             <TableBody>
                 {FullSolves.length > 0 ? FullSolves.map((s) => (
                     <TableRow className="*:p-2" key={s.id} onClick={() => navigate(`/solve?id=${s.id}`)}>
-                        <TableCell className="text-sidebar-primary hover:underline truncate">
+                        <TableCell className="link truncate">
                             <Link to={`/puzzle?id=${s.puzzle.id}`} onClick={(e) => e.stopPropagation()}>
                                 {s.puzzle.name}
                             </Link>

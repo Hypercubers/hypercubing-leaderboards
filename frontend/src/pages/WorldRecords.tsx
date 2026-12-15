@@ -43,7 +43,7 @@ function WorldRecords() {
 
             {user?.moderator && 
             <Card className="m-2">
-                <CardContent className="text-sidebar-primary *:hover:underline flex flex-row gap-4">
+                <CardContent className="*:link flex flex-row gap-4">
                         <Link to="/pending-submissions">Pending submissions</Link>
                         <Link to="/audit-log/general">General audit log</Link>
                         <Link to="/categories">Categories</Link>

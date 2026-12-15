@@ -52,8 +52,8 @@ function Users() {
                 <TableBody>
                     {users && users.sort((a, b) => a.id - b.id).map((user) => (
                         <TableRow className="*:p-2" key={user.id}>
-                            <TableCell><Link className="text-sidebar-primary hover:underline" to={`/solver?id=${user.id}`}>{user.id}</Link></TableCell>
-                            <TableCell><Link className="text-sidebar-primary hover:underline" to={`/solver?id=${user.id}`}>{<ListTodo className="size-4 shrink-0"/>}</Link></TableCell>
+                            <TableCell><Link className="link" to={`/solver?id=${user.id}`}>{user.id}</Link></TableCell>
+                            <TableCell><Link className="link" to={`/solver?id=${user.id}`}>{<ListTodo className="size-4 shrink-0"/>}</Link></TableCell>
                             <TableCell>
                                 <div className="flex items-center gap-2">
                                     {user.moderator &&

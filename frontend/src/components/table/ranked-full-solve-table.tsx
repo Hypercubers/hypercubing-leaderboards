@@ -41,7 +41,7 @@ function RankedFullSolveTable({RankedSolves, isFmc}: solveData) {
                             <RankIcon rank={s.rank}/>
                             &nbsp;{s.rank}
                         </TableCell>
-                        <TableCell className="text-sidebar-primary hover:underline truncate">
+                        <TableCell className="link truncate">
                             <Link to={`/solver?id=${s.solve.solver.id}`} onClick={(e) => e.stopPropagation()}>
                                 {s.solve.solver.name}
                             </Link>

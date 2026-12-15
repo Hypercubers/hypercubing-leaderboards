@@ -17,7 +17,7 @@ function RenderedAuditLogEntryTable({ logs }: { logs: RenderedAuditLogEntry[] })
             {logs.map((log, index) => (
                 <TableRow key={index}>
                     <TableCell>{html_render_datetime(log.timestamp)}</TableCell>
-                    <TableCell><a className="text-sidebar-primary hover:underline" href={log.editor_url}>{log.editor_name}</a></TableCell>
+                    <TableCell><a className="link" href={log.editor_url}>{log.editor_name}</a></TableCell>
                     <TableCell className="whitespace-pre">{log.description}</TableCell>
                 </TableRow>
             ))}

@@ -1,15 +1,14 @@
 import Header from "@/components/header"
-import Discord from "@/components/icon/discord"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Item, ItemContent, ItemDescription, ItemFooter, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { useAuth } from "@/lib/auth-context"
 import { updateName } from "@/lib/api/users"
-import { AtSign, Lock, UserRound } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { Separator } from "@/components/ui/separator"
 
 
 
@@ -37,92 +36,77 @@ function Settings() {
             <Header PageTitle="Settings" hideSubmit/>
             <title>{`Settings - Hypercubing Leaderboards`}</title>
 
-            <div className="flex flex-col gap-4 m-2">
+            <h3>Display Name</h3>
+
+            <form className="flex gap-2 w-full md:w-1/2" onSubmit={handleNameChange}>
+                <Input
+                    type="text"
+                    placeholder={user?.name || "John Hypercubing"}
+                    value={newName}
+                    onChange={(event) => setNewName(event.target.value)}
+                />
+                <Button type="submit" disabled={!newName}>Update</Button>
+            </form>
+
+            <Separator className="my-4"/>
+
+            <h3>Authentication</h3>
+
+            {user?.email &&
+            <>
+                <p>Email:</p>
                 <Item variant="muted">
-                    <ItemMedia>
-                        <UserRound className="size-5" />
-                    </ItemMedia>
                     <ItemContent>
-                        <ItemTitle>Display name</ItemTitle>
-                            <form className="flex gap-2" onSubmit={handleNameChange}>
-                                <Input
-                                type="text"
-                                placeholder={user?.name || "John Hypercubing"}
-                                value={newName}
-                                onChange={(event) => setNewName(event.target.value)}
-                                />
-                                <Button type="submit" disabled={!newName}>Update</Button>
-                            </form>
+                        <ItemTitle>
+                            {user?.email}
+                        </ItemTitle>
+                            
                     </ItemContent>
                 </Item>
+                <p>Contact <a className="link" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a> to change your email.</p>
+            </>
+            }
 
-                {user?.email &&
-                    <Item variant="muted">
-                        <ItemMedia>
-                            <AtSign className="size-5" />
-                        </ItemMedia>
-                        <ItemContent>
-                            <ItemTitle>Email</ItemTitle>
-                            <ItemDescription>{user?.email || "no email found"}</ItemDescription>
-                        </ItemContent>
-                        <ItemFooter>
-                            <p>Contact <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a> to change your email.</p>
-                        </ItemFooter>
-                    </Item>
-                }
-
-                {user?.discord_id &&
-                    <Item variant="muted">
-                        <ItemMedia variant="icon">
-                            <Discord/>
-                        </ItemMedia>
-                        <ItemContent>
-                            <ItemTitle>Discord account</ItemTitle>
-                            <ItemDescription>
-                                <div className="flex gap-2">
-                                    <Avatar size="lg">
-                                        <AvatarImage src={user?.discord_avatar_url} />
-                                        <AvatarFallback>{user?.name?.charAt(0)}</AvatarFallback>
-                                    </Avatar>
-                                    <div>
-                                        <p className="font-bold">{user?.discord_nickname || "no email found"}</p>
-                                        <p>{user?.discord_username || "no email found"}</p>
-                                    </div>
-                                </div>
-                            </ItemDescription>
-                            <ItemFooter>
-                                <p>Contact <a className="text-sidebar-primary hover:underline" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a> to change your Discord account.</p>
-                            </ItemFooter>
-                        </ItemContent>
-                    </Item>
-                }
-
+            {user?.discord_id &&
+            <>
+                <p>Discord:</p>
                 <Item variant="muted">
                     <ItemMedia>
-                        <Lock/>
+                        <Avatar size="lg">
+                            <AvatarImage src={user?.discord_avatar_url} />
+                            <AvatarFallback>{user?.name?.charAt(0)}</AvatarFallback>
+                        </Avatar>
                     </ItemMedia>
                     <ItemContent>
-                        <ItemTitle>Security</ItemTitle>
-                        <ItemDescription>
-                            <AlertDialog>
-                                <AlertDialogTrigger asChild>
-                                    <Button>Sign out everywhere</Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                        <AlertDialogDescription>This action will log you out across all tabs, browsers, and devices.</AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                        <AlertDialogAction variant="destructive" onClick={() => void handleSignOut()}>Sign out</AlertDialogAction>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                            </AlertDialog>
-                        </ItemDescription>
+                        <ItemTitle>{user?.discord_nickname ?? user.discord_username}</ItemTitle>
+                        <ItemDescription>{user?.discord_username}</ItemDescription>
                     </ItemContent>
                 </Item>
-            </div>
+                <p>Contact <a className="link" href="mailto:support@hypercubing.xyz">support@hypercubing.xyz</a> to change your Discord account.</p>
+            </>
+            }
+
+            <Separator className="my-4"/>
+
+            <h3>Security</h3>
+
+            <AlertDialog>
+                <AlertDialogTrigger asChild>
+                    <Button>Sign out everywhere</Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>This action will log you out across all tabs, browsers, and devices.</AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction variant="destructive" onClick={() => void handleSignOut()}>Sign out</AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+
+            
         </>
     )
 }

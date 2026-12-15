@@ -182,8 +182,8 @@ export async function getDistinctRecords(): Promise<Distinct[]|null> {
     return getJson<Distinct[]>("/json/distinct_puzzles_leaderboards")
 }
 
-export async function getRecordHistory(id: number, query: CategoryQuery | undefined): Promise<RankedFullSolve[]|null> {
-    return getJson<RankedFullSolve[]>(`/json/recordhistory?id=${id}&${category_query_to_url_params(query)}`)
+export async function getRecordHistory(id: number, query: CategoryQuery | undefined): Promise<FullSolve[]|null> {
+    return getJson<FullSolve[]>(`/json/recordhistory?id=${id}&${category_query_to_url_params(query)}`)
 }
 
 export async function getSolve(id: number): Promise<FullSolve|null> {

@@ -29,7 +29,7 @@ frontend/
 ```
 
 ## Style guide
-Built with [tailwindcss](https://tailwindcss.com/). In general, try to copy existing style classes. Example: links should have `className="text-sidebar-primary hover:underline"`
+Built with [tailwindcss](https://tailwindcss.com/). In general, try to copy existing styles from other pages. For global styles, see [index.css](./src/index.css) and follow the conventions.
 
 Many components are imported from [shadcn](https://ui.shadcn.com/docs/components). See their documentation for how to import and use components.
 

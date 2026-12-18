@@ -14,7 +14,7 @@ use crate::{
     db::{SolveDbFields, SolveId},
 };
 
-const VERIFICATION_TIMEOUT: Duration = Duration::from_secs(60); // 60 seconds
+const VERIFICATION_TIMEOUT: Duration = Duration::from_mins(10); // 10 minutes
 
 /// Maximum network latency to allow before requiring manual review of a
 /// speedsolve submission.

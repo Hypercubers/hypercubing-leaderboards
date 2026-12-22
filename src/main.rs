@@ -55,7 +55,7 @@ pub struct RecentlySubmittedSolve {
 }
 
 #[derive(Clone)]
-struct AppState {
+pub struct AppState {
     /// Database connection pool.
     pool: PgPool,
     /// Ephemeral database of OTPs, indexed by device code.
@@ -149,7 +149,7 @@ impl AppState {
 }
 
 #[derive(Clone)]
-struct DiscordAppState {
+pub struct DiscordAppState {
     http: Arc<sy::Http>,
     cache: Arc<sy::Cache>,
     shard: sy::ShardMessenger,
@@ -287,7 +287,7 @@ async fn main() {
                     // Block/unblock commands
                     discord::panic::panic(),
                 ],
-                event_handler: |_sy_ctx, ev, _ctx, _| {
+                event_handler: |_framework_ctx, ev| {
                     Box::pin(async move {
                         match ev {
                             sy::FullEvent::Ready { .. } => tracing::info!("Discord bot is ready"),
@@ -337,7 +337,14 @@ async fn main() {
 
             loop {
                 let solve_id = state.autoverifier.wait_for_next().await;
-                if let Err(e) = state.autoverify_solve_immediately(solve_id).await {
+                if let Err(e) = state
+                    .autoverify_solve_immediately(
+                        solve_id,
+                        std::path::Path::new(&*env::HSC2_PATH),
+                        &["verify".into()],
+                    )
+                    .await
+                {
                     tracing::error!("Autoverify error: {e}");
                 }
                 state.alert_discord_of_auto_verification(solve_id).await;

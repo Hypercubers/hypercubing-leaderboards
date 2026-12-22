@@ -46,23 +46,20 @@ macro_rules! id_struct {
 
 macro_rules! impl_try_from_multipart_wrapper {
     ($outer:ident($inner:ty)) => {
-        impl ::axum_typed_multipart::TryFromMultipart for $outer {
-            fn try_from_multipart<'life0, 'async_trait>(
-                multipart: &'life0 mut Multipart,
-            ) -> ::core::pin::Pin<
-                Box<
-                    dyn ::core::future::Future<Output = Result<Self, TypedMultipartError>>
-                        + ::core::marker::Send
-                        + 'async_trait,
-                >,
-            >
-            where
-                'life0: 'async_trait,
-                Self: 'async_trait,
-            {
-                ::std::boxed::Box::pin(
-                    <$inner>::try_from_multipart(multipart).map(|result| result.map(Self)),
+        #[::axum_typed_multipart::async_trait]
+        impl<S: ::core::marker::Sync> ::axum_typed_multipart::TryFromMultipartWithState<S>
+            for $outer
+        {
+            async fn try_from_multipart_with_state(
+                multipart: &mut Multipart,
+                state: &S,
+            ) -> Result<Self, TypedMultipartError> {
+                <$inner as ::axum_typed_multipart::TryFromMultipartWithState<S>>::try_from_multipart_with_state(
+                    multipart,
+                    state,
                 )
+                .await
+                .map(Self)
             }
         }
     };

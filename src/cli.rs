@@ -1,7 +1,10 @@
+use std::ffi::OsString;
+use std::path::PathBuf;
+
 use tokio::sync::mpsc;
 
 use crate::AppState;
-use crate::db::UserId;
+use crate::db::{SolveId, UserId};
 
 /// Hyperspeedcube leaderboards server.
 #[derive(clap::Parser, Debug)]
@@ -31,6 +34,14 @@ pub(crate) enum CliCommand {
     Puzzle {
         #[command(subcommand)]
         puzzle_command: CliPuzzleCommand,
+    },
+    /// Manually autoverifies a solve using a custom HSC executable
+    Autoverify {
+        solve_id: i32,
+        hsc_path: PathBuf,
+        /// Additional arguments passed to the HSC executable
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        hsc_args: Vec<OsString>,
     },
 }
 
@@ -75,6 +86,17 @@ impl CliCommand {
             }
             CliCommand::User { user_command } => user_command.execute(&state).await,
             CliCommand::Puzzle { puzzle_command } => puzzle_command.execute(&state).await,
+            CliCommand::Autoverify {
+                solve_id,
+                hsc_path,
+                hsc_args,
+            } => {
+                state
+                    .autoverify_solve_immediately(SolveId(solve_id), &hsc_path, &hsc_args)
+                    .await?;
+                println!("Autoverification of solve #{solve_id} complete.");
+                Ok(())
+            }
         }
     }
 }

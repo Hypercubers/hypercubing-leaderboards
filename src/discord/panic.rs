@@ -14,7 +14,7 @@ pub async fn panic(_ctx: PoiseCtx<'_>) -> AppResult {
 
 /// Invalidate all tokens for a specific user
 #[poise::command(slash_command, required_permissions = "MANAGE_GUILD")]
-pub async fn logout(ctx: PoiseCtx<'_>, target_user_id: UserId) -> AppResult {
+pub async fn logout(ctx: PoiseCtx<'_>, #[string] target_user_id: UserId) -> AppResult {
     ctx.data()
         .invalidate_all_tokens_for_user(target_user_id)
         .await?;

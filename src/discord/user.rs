@@ -21,7 +21,7 @@ pub async fn user(_ctx: PoiseCtx<'_>) -> AppResult {
 
 /// Show user info
 #[poise::command(slash_command)]
-pub async fn show(ctx: PoiseCtx<'_>, target_user_id: Option<UserId>) -> AppResult {
+pub async fn show(ctx: PoiseCtx<'_>, #[string] target_user_id: Option<UserId>) -> AppResult {
     let user = ctx.author_user().await?;
     let target_user = match target_user_id {
         Some(id) => ctx.data().get_user(id).await?,
@@ -39,7 +39,7 @@ pub async fn set(_ctx: PoiseCtx<'_>) -> AppResult {
 #[poise::command(slash_command, rename = "discord")]
 pub async fn set_discord(
     ctx: PoiseCtx<'_>,
-    target_user_id: UserId,
+    #[string] target_user_id: UserId,
     new_discord_account: Option<crate::sy::Member>,
 ) -> AppResult {
     let req = UpdateUserDiscordIdRequest {
@@ -55,7 +55,7 @@ pub async fn set_discord(
 #[poise::command(slash_command, rename = "email")]
 pub async fn set_email(
     ctx: PoiseCtx<'_>,
-    target_user_id: UserId,
+    #[string] target_user_id: UserId,
     new_email: Option<String>,
 ) -> AppResult {
     let req = UpdateUserEmailRequest {
@@ -71,7 +71,7 @@ pub async fn set_email(
 #[poise::command(slash_command, rename = "name")]
 pub async fn set_name(
     ctx: PoiseCtx<'_>,
-    target_user_id: Option<UserId>,
+    #[string] target_user_id: Option<UserId>,
     new_name: Option<String>,
 ) -> AppResult {
     let user = ctx.author_user().await?;
@@ -89,13 +89,13 @@ pub async fn set_name(
 
 /// Promote a user to a leaderboard moderator
 #[poise::command(slash_command)]
-pub async fn promote(ctx: PoiseCtx<'_>, target_user_id: UserId) -> AppResult {
+pub async fn promote(ctx: PoiseCtx<'_>, #[string] target_user_id: UserId) -> AppResult {
     update_user_is_moderator(&ctx, target_user_id, true).await
 }
 
 /// Demote a leaderboard moderator to an ordinary user
 #[poise::command(slash_command)]
-pub async fn demote(ctx: PoiseCtx<'_>, target_user_id: UserId) -> AppResult {
+pub async fn demote(ctx: PoiseCtx<'_>, #[string] target_user_id: UserId) -> AppResult {
     update_user_is_moderator(&ctx, target_user_id, false).await
 }
 

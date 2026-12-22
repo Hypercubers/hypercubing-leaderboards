@@ -1,10 +1,12 @@
 use std::{
     collections::{BTreeMap, VecDeque},
+    ffi::OsString,
+    path::Path,
     time::Duration,
 };
 
 use chrono::TimeDelta;
-use hyperspeedcube_cli_types::verification::{Durations, SolveVerification};
+use hsc_cli_types::verification::{Durations, SolveVerification};
 use itertools::Itertools;
 use tokio::{sync::Mutex, time::timeout};
 use tokio_condvar::Condvar;
@@ -14,7 +16,7 @@ use crate::{
     db::{SolveDbFields, SolveId},
 };
 
-const VERIFICATION_TIMEOUT: Duration = Duration::from_secs(60); // 60 seconds
+const VERIFICATION_TIMEOUT: Duration = Duration::from_mins(10); // 10 minutes
 
 /// Maximum network latency to allow before requiring manual review of a
 /// speedsolve submission.
@@ -72,12 +74,20 @@ impl SolveAutoVerifier {
 }
 
 impl AppState {
-    pub async fn autoverify_solve_immediately(&self, solve_id: SolveId) -> AppResult<()> {
+    pub async fn autoverify_solve_immediately(
+        &self,
+        solve_id: SolveId,
+        hsc_path: &Path,
+        hsc_args: &[OsString],
+    ) -> AppResult<()> {
         let editor = self.get_hsc_auto_verify_dummy_user().await?;
 
         tracing::info!("Autoverifying solve {solve_id} ...");
 
-        match self.compute_autoverify_status(solve_id).await {
+        match self
+            .compute_autoverify_status(solve_id, hsc_path, hsc_args)
+            .await
+        {
             Ok(auto_verify_output) => {
                 let data = self.get_solve(solve_id).await?;
 
@@ -308,7 +318,12 @@ impl AppState {
         Ok(())
     }
 
-    async fn compute_autoverify_status(&self, solve: SolveId) -> AppResult<SolveVerification> {
+    async fn compute_autoverify_status(
+        &self,
+        solve: SolveId,
+        hsc_path: &Path,
+        hsc_args: &[OsString],
+    ) -> AppResult<SolveVerification> {
         let log_file_contents = self
             .get_log_file_contents(solve, &self.pool)
             .await?
@@ -319,8 +334,8 @@ impl AppState {
 
         let output = timeout(
             VERIFICATION_TIMEOUT,
-            async_process::Command::new(&*crate::env::HSC2_PATH)
-                .arg("verify")
+            async_process::Command::new(hsc_path)
+                .args(hsc_args)
                 .arg(f.path())
                 .output(),
         )

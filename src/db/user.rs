@@ -206,7 +206,15 @@ impl AppState {
 
         transaction.commit().await?;
 
-        tracing::info!(user_id = ?user.id, ?email, "New user created.");
+        tracing::info!(user_id = ?user.id, ?email, "New user created via email signup.");
+
+        let domain_name = &*crate::env::DOMAIN_NAME;
+        let msg = format!(
+            "New user {} created via email signup. \
+             See [all users](<{domain_name}/users>).",
+            user.to_public().md_link(true),
+        );
+        self.send_private_discord_update(msg).await;
 
         Ok(user)
     }
@@ -236,7 +244,15 @@ impl AppState {
 
         transaction.commit().await?;
 
-        tracing::info!(user_id = ?user.id, ?discord_id, "New user created.");
+        tracing::info!(user_id = ?user.id, ?discord_id, "New user created via Discord signup.");
+
+        let domain_name = &*crate::env::DOMAIN_NAME;
+        let msg = format!(
+            "New user {} created via Discord signup. \
+             See [all users](<{domain_name}/users>).",
+            user.to_public().md_link(true),
+        );
+        self.send_private_discord_update(msg).await;
 
         Ok(user)
     }

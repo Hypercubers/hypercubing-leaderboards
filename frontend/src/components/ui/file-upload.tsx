@@ -3,7 +3,6 @@
 import {
   formatBytes,
   useFileUpload,
-  type FileMetadata,
   type FileWithPreview,
 } from "@/hooks/use-file-upload"
 import {
@@ -14,7 +13,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { PlusIcon, FileIcon, XIcon, CircleAlertIcon, FileTextIcon } from "lucide-react"
+import { PlusIcon, XIcon, CircleAlertIcon, FileTextIcon } from "lucide-react"
 import { Attachment, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "./attachment"
 
 interface FileUploadCompactProps {
@@ -53,10 +52,10 @@ export function FileUpload({
     onFilesChange,
   })
 
-  const isImage = (file: File | FileMetadata) => {
-    const type = file instanceof File ? file.type : file.type
-    return type.startsWith("image/")
-  }
+  // const isImage = (file: File | FileMetadata) => {
+  //   const type = file instanceof File ? file.type : file.type
+  //   return type.startsWith("image/")
+  // }
 
   return (
     <div className={cn("w-full max-w-lg", className)}>

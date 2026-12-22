@@ -46,8 +46,7 @@ function EditSolve() {
                             {
                                 ...value,
                                 solve_id: solve.id,
-                            },
-                            "edit-solve"
+                            }
                         )
                         if (response) {
                             navigate(response.redirect)

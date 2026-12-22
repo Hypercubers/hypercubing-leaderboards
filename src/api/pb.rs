@@ -84,7 +84,7 @@ impl RequestBody for PbsInCategoryRequest {
             computer_assisted: false,
         };
         let fmcca_query = CategoryQuery::Fmc {
-            computer_assisted: false,
+            computer_assisted: true,
         };
 
         Ok(PbsInCategoryResponse {

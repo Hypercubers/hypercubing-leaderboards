@@ -158,16 +158,8 @@ impl SolvesTable {
 
         let columns = self.columns;
         for solve in solves {
-            let hsc_id = solve.puzzle_hsc_id.as_deref();
-            let hsc_puzzle_or_generator_id = hsc_id
-                .and_then(|s| s.split_once(':'))
-                .map(|(generator, _params)| generator)
-                .or(hsc_id)
-                .unwrap_or_default();
-            let &group_name = crate::PUZZLE_GROUPS
-                .hsc_id_to_group_name
-                .get(hsc_puzzle_or_generator_id)
-                .unwrap_or(&crate::PUZZLE_GROUPS.default_group_name);
+            let group_name = crate::PUZZLE_GROUPS
+                .group_name_for_hsc_id(solve.puzzle_hsc_id.as_deref());
             heading_to_solves.entry(group_name).or_default().push(solve);
         }
 

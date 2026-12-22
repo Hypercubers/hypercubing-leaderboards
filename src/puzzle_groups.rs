@@ -13,6 +13,18 @@ pub struct PuzzleGroups {
 }
 
 impl PuzzleGroups {
+    pub fn group_name_for_hsc_id(&self, hsc_id: Option<&str>) -> &'static str {
+        let hsc_id = hsc_id.unwrap_or_default();
+        let puzzle_or_generator_id = hsc_id
+            .split_once(':')
+            .map_or(hsc_id, |(generator_id, _)| generator_id);
+
+        self.hsc_id_to_group_name
+            .get(puzzle_or_generator_id)
+            .copied()
+            .unwrap_or(self.default_group_name)
+    }
+
     fn from_spec(spec: &'static str) -> Self {
         let mut group_names_in_order = vec![];
         let mut hsc_id_to_group_name = HashMap::new();
@@ -30,6 +42,7 @@ impl PuzzleGroups {
                     }
                 }
             }
+
         }
 
         Self {
@@ -37,5 +50,27 @@ impl PuzzleGroups {
             hsc_id_to_group_name,
             default_group_name,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::PUZZLE_GROUPS;
+
+    #[test]
+    fn groups_parameterized_puzzles_by_generator_id() {
+        assert_eq!(
+            PUZZLE_GROUPS.group_name_for_hsc_id(Some("ft_hypercube:3")),
+            "Hypercubes"
+        );
+    }
+
+    #[test]
+    fn uses_wildcard_group_for_unknown_or_missing_ids() {
+        assert_eq!(
+            PUZZLE_GROUPS.group_name_for_hsc_id(Some("unknown_puzzle")),
+            "Other Puzzles"
+        );
+        assert_eq!(PUZZLE_GROUPS.group_name_for_hsc_id(None), "Other Puzzles");
     }
 }
